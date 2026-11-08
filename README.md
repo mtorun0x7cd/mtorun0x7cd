@@ -123,7 +123,7 @@ If you find my work valuable, you can support it:
 ## Contact
 
 **Mert Torun, M.Sc.**: Verification of Safety-Critical Systems · Information Security  
-mtorun0x7cd · Research & Development
+mtorun0x7cd
 
 - **Website**: [mtorun0x7cd.com](https://mtorun0x7cd.com)
 - **Email**: [info@mtorun0x7cd.com](mailto:info@mtorun0x7cd.com)
