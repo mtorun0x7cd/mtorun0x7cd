@@ -21,7 +21,7 @@ I work on the verification of safety-critical systems and on information securit
 
 A second commitment runs through this work: that engineering claims should be reproducible and independently checkable. I operate self-hosted, privacy-respecting infrastructure and cryptographically sign the commits and tags I push to the repositories under this account and the documents I issue. I treat reproducibility as a property of the engineering itself: the provenance and integrity of an artefact are only as trustworthy as the chain that produced and serves it.
 
-The repositories below are work under this account, together with the upstream extension that is the practical part of my Master's thesis: the repositories of the works listed under Publications, the conventions the other projects are built to, and archives of completed academic and engineering work, most of them student team projects, among them web platforms, a multi-tier Java desktop application, humanoid robotics, and cryptographic education. The archived projects are preserved as records rather than maintained as living tools, documented so that their methods and results remain legible after the work has closed.
+The repositories below are work under this account, together with one upstream extension developed as the practical part of my Master's thesis. The account itself holds the repositories of the works listed under Publications, the conventions the other projects are built to, and archives of completed academic and engineering work, most of them student team projects, among them web platforms, a multi-tier Java desktop application, humanoid robotics, and cryptographic education. The archived projects are preserved as records rather than maintained as living tools, documented so that their methods and results remain legible after the work has closed.
 
 ---
 
@@ -45,7 +45,7 @@ All three are open access and listed with their DOIs and URNs on my [ORCID recor
 
 ### Upstream contribution
 
-- **[FEntwumS.ContainerExtension](https://github.com/FEntwumS/FEntwumS.ContainerExtension)**: OneWare Studio plugin that runs FPGA toolchains such as GHDL, Yosys and nextpnr in containers (opt-in per tool, with a native-host fallback) and records the image digest of each run; the extension the Master's thesis evaluates, contributed to the FEntwumS project.
+- **[FEntwumS.ContainerExtension](https://github.com/FEntwumS/FEntwumS.ContainerExtension)**: OneWare Studio plugin that runs FPGA toolchains such as GHDL, Yosys and nextpnr in containers, opt-in per tool, with an optional fallback to the host's own tools when no container engine is reachable; developed as the practical part of the Master's thesis listed under Publications and contributed to the FEntwumS project.
 
 ### Template
 
