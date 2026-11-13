@@ -8,12 +8,12 @@ This repository holds the content of a public GitHub profile. It contains no dep
 
 - A secret, a credential or personal data committed to this repository by mistake, in a file or in the history.
 - A problem with either published signing credential or with an artifact it authenticates, for example a fingerprint in the profile README that does not match the certificate or the key.
-- A weakness of the workflows under `.github/` or of the hook under `.githooks/` that could let someone change what the repository runs or publishes.
+- A weakness in the workflows under `.github/` or in the hook under `.githooks/` that could let someone change what the repository runs or publishes.
 - An action pinned here at a version with a published vulnerability.
 
 ## How to report
 
-Use GitHub's private vulnerability reporting (the tab Security, then Report a vulnerability), or write to <info@mtorun0x7cd.com>, naming the file, the problem and how to see it. Sensitive reports may be encrypted to the S/MIME certificate, which is supplied on request to the same address; check it against the SHA-256 fingerprint in the profile README before use.
+Use GitHub's private vulnerability reporting (the Security tab, then Report a vulnerability), or write to <info@mtorun0x7cd.com>, naming the file, the problem and how to see it. Sensitive reports may be encrypted to the S/MIME certificate, which is supplied on request to the same address; check it against the SHA-256 fingerprint in the profile README before use.
 
 ## What is not a vulnerability
 
