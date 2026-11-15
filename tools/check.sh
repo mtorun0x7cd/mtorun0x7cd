@@ -27,7 +27,7 @@
 #                             $GITLEAKS)
 #   tools/check.sh all        each check above in turn (the default)
 #
-# This repository backs a profile page and is not a citable artifact, so it
+# This repository backs a profile page and is not a citable artefact, so it
 # carries no CITATION.cff and no citation check.
 #
 # Exit status: 0 the check holds; 1 a finding; 2 a tool error: an argument that
