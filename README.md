@@ -64,10 +64,10 @@ All three are open access and listed with their DOIs and URNs on my [ORCID recor
 
 The documents I issue and the commits and tags I push to the repositories under this account are cryptographically signed, so a recipient can check their integrity and authenticity. Two independent mechanisms are used, each verifiable on its own.
 
-**Documents**: official PDF documents are signed with an S/MIME certificate. A document signature is detached CMS (RFC 5652): it travels beside the document as `DOCUMENT.p7s`, never inside it, so a PDF reader shows no signature and none is expected. Checked offline with `openssl cms -verify -binary -inform DER -content DOCUMENT -in DOCUMENT.p7s -purpose smimesign -CAfile chain.pem`.
+**Documents**: official PDF documents are signed with an S/MIME certificate. A document signature is detached CMS (RFC 5652): it travels beside the document as `DOCUMENT.p7s`, never inside it, so a PDF reader shows no signature and none is expected. Checked offline with `openssl cms -verify -binary -inform DER -content DOCUMENT -in DOCUMENT.p7s -certfile smime.pem -nointern -CAfile dtrust-sbr-root.pem -out /dev/null`.
 
-- **Verify**: offline with the command above. The S/MIME certificate is supplied on request to the email address under Contact.
-- **`chain.pem`**: the certificate chain of the issuer in PEM, that is the root D-Trust SBR Root CA 1 2022 and the intermediate D-Trust SBR CA 1-22-1 2022. Both also travel inside each `.p7s`, and `openssl pkcs7 -inform DER -in DOCUMENT.p7s -print_certs` lists them; a root taken from there is trusted only after its SHA-256 fingerprint has been compared with an independent source.
+- **Verify**: offline with the command above. The S/MIME certificate, `smime.pem` in PEM, is supplied on request to the email address under Contact.
+- **`dtrust-sbr-root.pem`**: the root of the issuer in PEM, that is D-Trust SBR Root CA 1 2022; the intermediate D-Trust SBR CA 1-22-1 2022 is read from the `.p7s`. Both travel inside each `.p7s`, and `openssl pkcs7 -inform DER -in DOCUMENT.p7s -print_certs` lists them; a root taken from there is trusted only after its SHA-256 fingerprint has been compared with an independent source.
 - **After expiry**: the command checks the certificate at the current time, so it fails once the certificate has expired on 2027-06-21. To check a signature made before that date, add `-attime` followed by the time of signing in seconds since 1970-01-01 UTC.
 - **Certificate fingerprint**: confirm the certificate for `info@mtorun0x7cd.com` (issued by D-Trust SBR CA 1-22-1 2022) against its SHA-256 fingerprint before trusting it:
 
