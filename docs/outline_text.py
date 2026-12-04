@@ -63,7 +63,7 @@ def num(v):
 def split_blocks(css):
     """Top-level (prelude, body) pairs of a style sheet, nested braces kept in body."""
     out, i = [], 0
-    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.DOTALL)
     while True:
         j = css.find("{", i)
         if j < 0:
@@ -188,7 +188,7 @@ def main():
             die(f"hb-shape failed on {text!r}: {exc}")
         return json.loads(res.stdout)
 
-    texts = [t for t in root.iter(q("text"))]
+    texts = list(root.iter(q("text")))
     if not texts:
         die("no <text> element: nothing to outline")
     for text in texts:
@@ -276,11 +276,11 @@ def main():
     for prelude, body in verbatim:
         inner = split_blocks(body) if "{" in body else None
         if inner:
-            body = "".join(f"{p}{{{';'.join(f'{k}:{v}' for k, v in declarations(b).items())}}}" for p, b in inner)
+            flat_body = "".join(f"{p}{{{';'.join(f'{k}:{v}' for k, v in declarations(b).items())}}}" for p, b in inner)
         else:
-            body = ";".join(f"{k}:{v}" for k, v in declarations(body).items())
-        prelude = re.sub(r"\s+", " ", prelude)
-        css.append(f"{prelude}{{{body}}}")
+            flat_body = ";".join(f"{k}:{v}" for k, v in declarations(body).items())
+        flat_prelude = re.sub(r"\s+", " ", prelude)
+        css.append(f"{flat_prelude}{{{flat_body}}}")
     style_el.text = "\n" + "\n".join(css) + "\n"
 
     defs = root.find(q("defs"))
