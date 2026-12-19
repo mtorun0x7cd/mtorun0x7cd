@@ -31,7 +31,7 @@ jobs:
       - name: Install reuse
         run: |
           python3 -m venv "$RUNNER_TEMP/venv"
-          "$RUNNER_TEMP/venv/bin/pip" install --disable-pip-version-check reuse==6.2.0
+          "$RUNNER_TEMP/venv/bin/pip" install --disable-pip-version-check reuse==6.3.0
 
       - name: Check every file for its licence and copyright, as REUSE 3.3 defines it
         env:
