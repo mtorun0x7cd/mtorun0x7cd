@@ -9,7 +9,7 @@ This repository backs my GitHub profile page. It is not a software project, is n
 
 ## Commits
 
-Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/), in English and ASCII, with the subject in the imperative. Commits on the default branch are signed.
+Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/), in English and ASCII, with the subject in the imperative. Commits on the default branch are signed. A change is made on a branch, and every check below is run before it is pushed to the default branch; it is taken back by `git revert`, so that the history stays whole.
 
 ## Checks
 
