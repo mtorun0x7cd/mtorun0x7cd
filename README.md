@@ -15,7 +15,7 @@ SPDX-License-Identifier: MIT
 
 I work on the verification of safety-critical systems and on information security (M.Sc. in Computer Science & Engineering, TH Köln) and have published a refereed paper setting out a verification methodology for retrofitted anti-skid systems in European public transport. My work concerns the conditions under which a system can be trusted: the verification and validation of safety-critical systems, identity and access management, the hardening of infrastructure towards Zero Trust, and cryptographic architectures that make the integrity and authenticity of digital artefacts provable. I read these problems through the established assurance literature (functional-safety, software-verification, and security-evaluation standards), treating their methods as a shared vocabulary rather than a checklist. The orienting question across these domains is the same: under what conditions a system's claimed properties can be demonstrated rather than asserted.
 
-A second commitment runs through this work: that engineering claims should be reproducible and independently checkable. I operate self-hosted, privacy-respecting infrastructure and cryptographically sign the commits and tags I push to the repositories under this account and, usually, the documents I issue. I treat reproducibility as a property of the engineering itself: the provenance and integrity of an artefact are only as trustworthy as the chain that produced and serves it.
+A second commitment runs through this work: that engineering claims should be reproducible and independently verifiable. I operate self-hosted, privacy-respecting infrastructure and cryptographically sign the commits and tags I push to the repositories under this account and, usually, the documents I issue. I treat reproducibility as a property of the engineering itself: the provenance and integrity of an artefact are only as trustworthy as the chain that produced and serves it.
 
 The repositories below are work under this account, together with an upstream extension developed as the practical part of my Master's thesis. The account itself holds the repositories of the works listed under Publications, the conventions the other projects are built to, and archives of completed academic and engineering work, most of them student team projects. The archived projects are preserved as records rather than maintained as living tools, documented so that their methods and results remain legible after the work has closed.
 
@@ -37,11 +37,11 @@ All are open access and listed with their DOIs and URNs on my [ORCID record](htt
 
 - **[anti-skid-verification](https://github.com/mtorun0x7cd/anti-skid-verification)**: two-layer functional-equivalence verification for safety-critical FPGA rail retrofits; the repository of the paper listed under Publications.
 - **[thesis-fentwums-container-extension](https://github.com/mtorun0x7cd/thesis-fentwums-container-extension)**: the repository of the Master's thesis listed under Publications, with its LaTeX sources, the version of record and the cross-platform evaluation apparatus for the container extension below, benchmarking synthesis, place-and-route and simulation across iCE40 and ECP5 with the upstream sources pinned as submodules.
-- **[raven-one-simulink](https://github.com/mtorun0x7cd/raven-one-simulink)**: educational cryptographic simulator tracing every RSA intermediate step, with a from-scratch MD5 engine; the practical part of the Bachelor's thesis listed under Publications.
+- **[raven-one-simulink](https://github.com/mtorun0x7cd/raven-one-simulink)**: educational simulator that makes the calculation steps of the RSA encryption algorithm visible, with an MD5 engine written from scratch; the practical part of the Bachelor's thesis listed under Publications.
 
 ### Upstream contribution
 
-- **[FEntwumS.ContainerExtension](https://github.com/FEntwumS/FEntwumS.ContainerExtension)**: OneWare Studio plugin that runs FPGA toolchains such as GHDL, Yosys and nextpnr in containers, opt-in per tool, with an optional fallback to the host's own tools when no container engine is reachable; developed as the practical part of the Master's thesis listed under Publications and contributed to the FEntwumS project.
+- **[FEntwumS.ContainerExtension](https://github.com/FEntwumS/FEntwumS.ContainerExtension)**: OneWare Studio extension that runs FPGA toolchains such as GHDL, Yosys and nextpnr in containers, opt-in per tool, with an optional fallback to the host's own tools when no container engine is reachable; developed as the practical part of the Master's thesis listed under Publications and contributed to the FEntwumS project.
 
 ### Template
 
@@ -93,8 +93,8 @@ I usually sign the documents I issue, and I sign the commits and tags I push to 
 
 If you find my work valuable, you can support it:
 
-- **[GitHub Sponsors](https://github.com/sponsors/mtorun0x7cd)**: recurring or one-time support.
-- **[Buy Me a Coffee](https://buymeacoffee.com/mtorun0x7cd)**: one-time or monthly contribution.
+- **[GitHub Sponsors](https://github.com/sponsors/mtorun0x7cd)**: one-off or monthly, through a GitHub account.
+- **[Buy Me a Coffee](https://buymeacoffee.com/mtorun0x7cd)**: one-off, with or without an account, or monthly.
 - **Cryptocurrency**:
     <details>
     <summary>View Bitcoin (BTC) &amp; Monero (XMR) Addresses</summary>
