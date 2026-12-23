@@ -60,7 +60,11 @@ All are open access and listed with their DOIs and URNs on my [ORCID record](htt
 
 I usually sign the documents I issue, and I sign the commits and tags I push to the repositories under this account, so that a recipient can check their integrity and authenticity. Documents and code are signed by independent mechanisms, each verifiable on its own.
 
-**Documents**: the signature is made with my S/MIME certificate. It is detached CMS (RFC 5652) and travels beside the document as `DOCUMENT.p7s`, never inside it, so a PDF reader shows no signature and none is expected. Check it offline with `openssl cms -verify -binary -inform DER -content DOCUMENT -in DOCUMENT.p7s -certfile mert-torun-smime.pem -nointern -CAfile dtrust-sbr-root.pem -out /dev/null`.
+**Documents**: the signature is made with my S/MIME certificate. It is detached CMS (RFC 5652) and travels beside the document as `DOCUMENT.p7s`, never inside it, so a PDF reader shows no signature and none is expected. Check it offline:
+
+```bash
+openssl cms -verify -binary -inform DER -content DOCUMENT -in DOCUMENT.p7s -certfile mert-torun-smime.pem -nointern -CAfile dtrust-sbr-root.pem -out /dev/null
+```
 
 - **How to check**: offline with the command above, in the folder that holds the document, its `.p7s` file, `mert-torun-smime.pem` and `dtrust-sbr-root.pem`. The last two, my S/MIME certificate and the root certificate in PEM, are under Files on the [Verify](https://mtorun0x7cd.com/verify) page of my website.
 - **Issuer**: `dtrust-sbr-root.pem` holds the issuer's root, D-Trust SBR Root CA 1 2022; the intermediate D-Trust SBR CA 1-22-1 2022 is read from the `.p7s`. The Verify page gives the root's SHA-256 fingerprint and links the documents in which D-Trust itself and the request to Mozilla's root store give the same one.
