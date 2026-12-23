@@ -20,6 +20,10 @@
 #                             its master, and the README describes the banner
 #                             in the words of its master (needs python3); its
 #                             regression cases are tools/test-check.sh
+#   tools/check.sh links      every link and picture of the Markdown files that
+#                             points into this repository leads to a file it
+#                             holds, and a link that names its target in its
+#                             text leads to that target (needs python3)
 #   tools/check.sh reuse      every file carries its licence and copyright, as
 #                             REUSE 3.3 defines it (needs reuse, or $REUSE)
 #   tools/check.sh secrets    gitleaks finds no secret in the history, with the
@@ -316,6 +320,90 @@ PYEOF
     esac
 }
 
+# GitHub shows a picture it does not find as its alternative text, and a wrong
+# digit in a DOI as a dead link, so both are found here. A path is held against
+# the files git tracks, which are the ones GitHub has, and a fragment against
+# the headings of the file. A link whose text is one word, or ends with an
+# address or an identifier, must lead to an address that ends the same way. An
+# address outside this repository is not opened: a site that is down for an
+# hour would turn the check red without a fault here.
+check_links() {
+    if ! command -v "$PYTHON" >/dev/null 2>&1; then
+        echo "links: $PYTHON is not installed; nothing was checked" >&2
+        return 2
+    fi
+    "$PYTHON" -B - <<'PYEOF'
+import os
+import posixpath
+import re
+import subprocess
+import sys
+
+PICTURE = re.compile(r"!\[([^\[\]]*)\]\(([^()\s]+)\)")
+LINK = re.compile(r"\[([^\[\]]+)\]\(([^()\s]+)\)")
+ATTRIBUTE = re.compile(r'\b(?:src|srcset|href)="([^"\s]+)"')
+FENCE = re.compile(r"^ *```.*?^ *```$", flags=re.S | re.M)
+COMMENT = re.compile(r"<!--.*?-->", flags=re.S)
+
+
+def read(path):
+    with open(path, encoding="utf-8") as page:
+        return COMMENT.sub("", FENCE.sub("", page.read()))
+
+
+def anchors(path):
+    """The fragments GitHub gives to the headings of a Markdown file."""
+    headings = re.findall(r"^#+ +(.*?) *$", read(path), flags=re.M)
+    return {re.sub(r"[^\w\- ]", "", heading.lower()).replace(" ", "-") for heading in headings}
+
+
+try:
+    listed = subprocess.run(["git", "ls-files", "-z"], capture_output=True, text=True, check=True)
+    tracked = {path for path in listed.stdout.split("\0") if os.path.isfile(path)}
+    pages = {path: read(path) for path in sorted(tracked) if path.endswith(".md")}
+except (OSError, subprocess.CalledProcessError) as error:
+    print(f"links: {error}; nothing was checked", file=sys.stderr)
+    sys.exit(2)
+
+findings = []
+count = here = named = 0
+for page, text in pages.items():
+    # A picture within a link lends the link its alternative text.
+    pictures = [target for _, target in PICTURE.findall(text)] + ATTRIBUTE.findall(text)
+    links = LINK.findall(PICTURE.sub(r"\1", text)) + [("", target) for target in pictures]
+    count += len(links)
+    for label, target in links:
+        address, _, fragment = target.partition("#")
+        if not re.match(r"[a-z]+:", address):
+            here += 1
+            path = posixpath.normpath(posixpath.join(posixpath.dirname(page), address)) if address else page
+            if path not in tracked:
+                findings.append(f"{page}: {target} leads to no file of this repository")
+            elif fragment and fragment not in anchors(path):
+                findings.append(f"{page}: {target} leads to no heading of {path}")
+        words = label.replace("`", "").split()
+        if words and (len(words) == 1 or re.search(r"[0-9./]", words[-1])):
+            named += 1
+            if not address.lower().endswith(words[-1].lower()):
+                findings.append(f"{page}: the link '{label}' leads to {target}")
+
+if not count:
+    print("links: no link was found; nothing was checked", file=sys.stderr)
+    sys.exit(2)
+for finding in findings:
+    print(finding, file=sys.stderr)
+if findings:
+    print(f"links: {len(findings)} finding(s)", file=sys.stderr)
+    sys.exit(1)
+print(f"links: of {count} links and pictures in {len(pages)} Markdown files, {here} lead to a file of this repository and {named} to the target their text names")
+PYEOF
+    local rc=$?
+    case $rc in
+        0|1) return "$rc" ;;
+        *) return 2 ;;
+    esac
+}
+
 # Python also exits 1 when reuse crashes, for example on a missing library,
 # so an exit code counts only once reuse has printed its whole report: the
 # JSON report carries the key "non_compliant" and is printed only at the end.
@@ -372,7 +460,7 @@ check_secrets() {
 
 run_all() {
     local worst=0 ran=0 name rc
-    for name in markdown readme setup banner reuse secrets; do
+    for name in markdown readme setup banner links reuse secrets; do
         rc=0
         "check_$name" || rc=$?
         echo "== $name: exit $rc"
@@ -392,12 +480,12 @@ run_all() {
 }
 
 if [ "$#" -gt 1 ]; then
-    echo "usage: tools/check.sh [markdown|readme|setup|banner|reuse|secrets|all]" >&2
+    echo "usage: tools/check.sh [markdown|readme|setup|banner|links|reuse|secrets|all]" >&2
     exit 2
 fi
 case "${1:-all}" in
-    markdown|readme|setup|banner|reuse|secrets) "check_$1" ;;
+    markdown|readme|setup|banner|links|reuse|secrets) "check_$1" ;;
     all) run_all ;;
-    *) echo "usage: tools/check.sh [markdown|readme|setup|banner|reuse|secrets|all]" >&2
+    *) echo "usage: tools/check.sh [markdown|readme|setup|banner|links|reuse|secrets|all]" >&2
        exit 2 ;;
 esac

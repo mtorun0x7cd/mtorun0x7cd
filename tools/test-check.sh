@@ -2,12 +2,12 @@
 # SPDX-FileCopyrightText: 2026 Mert Torun
 # SPDX-License-Identifier: MIT
 #
-# Regression cases of `tools/check.sh banner`, `readme`, `setup` and `secrets`:
-# each case copies the tracked files of the working tree, breaks one thing in
-# the copy or in the repository made of it, runs one check on it and expects the
-# exit code given below, so that a gap in the check shows as a case that passes
-# when it should not. The unchanged copy must give 0, and an argument the script
-# does not know must give 2.
+# Regression cases of the checks in tools/check.sh: each case copies the tracked
+# files of the working tree, breaks one thing in the copy or in the repository
+# made of it, runs one check on it and expects the exit code given below, so that
+# a gap in the check shows as a case that passes when it should not. The
+# unchanged copy must give 0, and an argument the script does not know must give
+# 2.
 #
 #   tools/test-check.sh
 #
@@ -78,6 +78,13 @@ cases=(
     "master: h5 lasts 5.7 s|banner|1|edit('docs/social_preview.svg', '.h5 { animation-duration: 4.3s; }', '.h5 { animation-duration: 5.7s; }')"
     "README: alternative text drifts|banner|1|edit('README.md', 'A cursor rests at the next prompt.', 'A cursor blinks at the next prompt.')"
     "served light: broken XML|banner|2|edit('docs/social_preview_light.svg', '</svg>', '')"
+    "unchanged|links|0|pass"
+    "README: a picture that is missing|links|1|os.remove('docs/badges/doi.svg')"
+    "README: a misspelt path|links|1|edit('README.md', 'srcset=\"docs/social_preview_dark.svg\"', 'srcset=\"docs/social_preview_drak.svg\"')"
+    "README: a digit of a DOI changed in the address|links|1|edit('README.md', '](https://doi.org/10.57684/COS-1494)', '](https://doi.org/10.57684/COS-1949)')"
+    "README: a repository under another name|links|1|edit('README.md', '](https://github.com/mtorun0x7cd/raven-one-simulink)', '](https://github.com/mtorun0x7cd/raven-one)')"
+    "CONTRIBUTING.md: a heading that is missing|links|1|edit('CONTRIBUTING.md', '(SECURITY.md)', '(SECURITY.md#no-such-heading)')"
+    "no Markdown file with a link|links|2|[edit(page, open(page, encoding='utf-8').read(), 'No link.\n') for page in ('README.md', 'SECURITY.md', 'CONTRIBUTING.md')]"
     "unchanged|readme|0|pass"
     "README: a placeholder|readme|1|edit('README.md', 'A cursor rests at the next prompt.', 'A cursor rests at the next prompt. {{' + 'PROMPT}}')"
     "unchanged|setup|0|pass"
@@ -143,7 +150,7 @@ for entry in "${cases[@]}"; do
     change=${rest#*|}
     new_copy
     if ! (cd "$copy" && "$PYTHON" -B -c "
-import sys
+import os, sys
 def edit(path, old, new, count=-1):
     text = open(path, encoding='utf-8').read()
     if old not in text:

@@ -69,5 +69,8 @@ jobs:
       - name: Check that the banner and the badges are self-contained and their motion is bounded
         run: tools/check.sh banner
 
-      - name: Check that the banner, readme, setup and secrets checks fail on each of their regression cases
+      - name: Check that every link into the repository leads to a file and every named address to its target
+        run: tools/check.sh links
+
+      - name: Check that the checks fail on each of their regression cases
         run: tools/test-check.sh
