@@ -56,13 +56,13 @@ All are open access and listed with their DOIs and URNs on my [ORCID record](htt
 
 ---
 
-## Cryptographic Verification & Security
+## Verify
 
 I usually sign the documents I issue, and I sign the commits and tags I push to the repositories under this account, so that a recipient can check their integrity and authenticity. Documents and code are signed by independent mechanisms, each verifiable on its own.
 
 **Documents**: the signature is made with my S/MIME certificate. It is detached CMS (RFC 5652) and travels beside the document as `DOCUMENT.p7s`, never inside it, so a PDF reader shows no signature and none is expected. Check it offline with `openssl cms -verify -binary -inform DER -content DOCUMENT -in DOCUMENT.p7s -certfile mert-torun-smime.pem -nointern -CAfile dtrust-sbr-root.pem -out /dev/null`.
 
-- **Verify**: offline with the command above, in the folder that holds the document, its `.p7s` file, `mert-torun-smime.pem` and `dtrust-sbr-root.pem`. The last two, my S/MIME certificate and the root certificate in PEM, are under Files on the [Verify](https://mtorun0x7cd.com/verify) page of my website.
+- **How to check**: offline with the command above, in the folder that holds the document, its `.p7s` file, `mert-torun-smime.pem` and `dtrust-sbr-root.pem`. The last two, my S/MIME certificate and the root certificate in PEM, are under Files on the [Verify](https://mtorun0x7cd.com/verify) page of my website.
 - **Issuer**: `dtrust-sbr-root.pem` holds the issuer's root, D-Trust SBR Root CA 1 2022; the intermediate D-Trust SBR CA 1-22-1 2022 is read from the `.p7s`. The Verify page gives the root's SHA-256 fingerprint and links the documents in which D-Trust itself and the request to Mozilla's root store give the same one.
 - **After expiry**: the command checks the certificate at the current time, so it fails once the certificate has expired. To check a signature made before then, add `-attime` followed by the time of signing in seconds since 1970-01-01 UTC.
 - **Certificate fingerprint**: confirm the certificate for `info@mtorun0x7cd.com` (issued by D-Trust SBR CA 1-22-1 2022) against its SHA-256 fingerprint before trusting it; the Verify page gives the same one, so that you can compare it independently of this account:
@@ -79,7 +79,7 @@ I usually sign the documents I issue, and I sign the commits and tags I push to 
     SHA256:h0XIy0K+hRkQ921LjtoKu/jSPvvlP0r4BiAMuyEPIrI
     ```
 
-- **Verify**: in a clone of this repository or of any repository of this account listed above, with `curl`, `jq` and Git, which checks SSH signatures since 2.34. The second command prints the fingerprint above; the third answers `Good "git" signature` and ends with 0 for a commit I pushed, or ends with 1 for a commit the key did not sign, such as a change merged on github.com. `verify-tag` checks a release tag the same way.
+- **How to check**: in a clone of this repository or of any repository of this account listed above, with `curl`, `jq` and Git, which checks SSH signatures since 2.34. The second command prints the fingerprint above; the third answers `Good "git" signature` and ends with 0 for a commit I pushed, or ends with 1 for a commit the key did not sign, such as a change merged on github.com. `verify-tag` checks a release tag the same way.
 
     ```bash
     curl -s https://api.github.com/users/mtorun0x7cd/ssh_signing_keys | jq -r '"* " + .[].key' > allowed_signers
