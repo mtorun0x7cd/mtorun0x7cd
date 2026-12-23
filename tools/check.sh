@@ -24,17 +24,18 @@
 #                             REUSE 3.3 defines it (needs reuse, or $REUSE)
 #   tools/check.sh secrets    gitleaks finds no secret in the history, with the
 #                             rules of .gitleaks.toml (needs gitleaks, or
-#                             $GITLEAKS)
+#                             $GITLEAKS, and a clone with the whole history)
 #   tools/check.sh all        each check above in turn (the default)
 #
 # This repository backs a profile page and is not a citable artefact, so it
 # carries no CITATION.cff and no citation check.
 #
 # Exit status: 0 the check holds; 1 a finding; 2 a tool error: an argument that
-# is not understood, a tool that is missing or fails, or a file that cannot be
-# read, so that nothing was checked; 3 skipped. A tool error is never reported
-# as a finding or as a pass. For "all", 2 beats 1, 1 beats 0, and 3 is
-# returned only when every check was skipped. This script writes nothing.
+# is not understood, a tool that is missing or fails, or a file or a history
+# that cannot be read whole, so that nothing was checked; 3 skipped. A tool
+# error is never reported as a finding or as a pass. For "all", 2 beats 1, 1
+# beats 0, and 3 is returned only when every check was skipped. This script
+# writes nothing.
 
 set -uo pipefail
 
@@ -338,14 +339,29 @@ check_reuse() {
     esac
 }
 
-# gitleaks reports a find with the exit code given here, 9, so that any other
-# failure is told apart as a tool error.
+# gitleaks also exits 0 when it has read no commit, scans the history of a
+# repository around this folder when the folder is none itself, and reads only
+# what a shallow clone holds, so all three are refused before it runs. It
+# reports a find with the exit code given here, 9, so that any other failure is
+# told apart as a tool error.
 check_secrets() {
     if ! command -v "$GITLEAKS" >/dev/null 2>&1; then
         echo "secrets: $GITLEAKS is not installed; nothing was scanned" >&2
         return 2
     fi
-    local rc=0
+    local rc=0 prefix
+    if ! prefix=$(git rev-parse --show-prefix) || [ -n "$prefix" ]; then
+        echo "secrets: this folder is not the top of a git repository; nothing was scanned" >&2
+        return 2
+    fi
+    if ! git rev-parse --verify --quiet HEAD >/dev/null; then
+        echo "secrets: the repository holds no commit; nothing was scanned" >&2
+        return 2
+    fi
+    if [ "$(git rev-parse --is-shallow-repository)" != false ]; then
+        echo "secrets: the clone is shallow and lacks a part of the history; nothing was scanned" >&2
+        return 2
+    fi
     "$GITLEAKS" git --no-banner --redact --exit-code 9 --config .gitleaks.toml . || rc=$?
     case $rc in
         0) return 0 ;;
