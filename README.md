@@ -17,7 +17,7 @@ I work on the verification of safety-critical systems and on information securit
 
 A second commitment runs through this work: that engineering claims should be reproducible and independently checkable. I operate self-hosted, privacy-respecting infrastructure and cryptographically sign the commits and tags I push to the repositories under this account and, usually, the documents I issue. I treat reproducibility as a property of the engineering itself: the provenance and integrity of an artefact are only as trustworthy as the chain that produced and serves it.
 
-The repositories below are work under this account, together with one upstream extension developed as the practical part of my Master's thesis. The account itself holds the repositories of the works listed under Publications, the conventions the other projects are built to, and archives of completed academic and engineering work, most of them student team projects, including web platforms, a multi-tier Java desktop application, humanoid robotics, and cryptographic education. The archived projects are preserved as records rather than maintained as living tools, documented so that their methods and results remain legible after the work has closed.
+The repositories below are work under this account, together with an upstream extension developed as the practical part of my Master's thesis. The account itself holds the repositories of the works listed under Publications, the conventions the other projects are built to, and archives of completed academic and engineering work, most of them student team projects. The archived projects are preserved as records rather than maintained as living tools, documented so that their methods and results remain legible after the work has closed.
 
 ---
 
@@ -27,7 +27,7 @@ The repositories below are work under this account, together with one upstream e
 - **Design and Implementation of a Modular Architecture for the Transparent Integration of Containerized Execution Environments for Heterogeneous Open-Source Binaries in OneWare Studio.** Master's thesis, Technische Hochschule Köln, 2026. [https://doi.org/10.57683/EPUB-3597](https://doi.org/10.57683/EPUB-3597) · URN [urn:nbn:de:hbz:832-epub4-35974](https://nbn-resolving.org/urn:nbn:de:hbz:832-epub4-35974) · CC BY 4.0
 - **Password- / Keyless authentication.** Bachelor's thesis, Technische Hochschule Köln, 2021, published 2026. [https://doi.org/10.57683/EPUB-3598](https://doi.org/10.57683/EPUB-3598) · URN [urn:nbn:de:hbz:832-epub4-35985](https://nbn-resolving.org/urn:nbn:de:hbz:832-epub4-35985) · CC BY 4.0
 
-All three are open access and listed with their DOIs and URNs on my [ORCID record](https://orcid.org/0009-0003-7932-9043).
+All are open access and listed with their DOIs and URNs on my [ORCID record](https://orcid.org/0009-0003-7932-9043).
 
 ---
 
@@ -58,13 +58,13 @@ All three are open access and listed with their DOIs and URNs on my [ORCID recor
 
 ## Cryptographic Verification & Security
 
-I usually sign the documents I issue, and I sign the commits and tags I push to the repositories under this account, so that a recipient can check their integrity and authenticity. Two independent mechanisms are used, each verifiable on its own.
+I usually sign the documents I issue, and I sign the commits and tags I push to the repositories under this account, so that a recipient can check their integrity and authenticity. Documents and code are signed by independent mechanisms, each verifiable on its own.
 
 **Documents**: the signature is made with my S/MIME certificate. It is detached CMS (RFC 5652) and travels beside the document as `DOCUMENT.p7s`, never inside it, so a PDF reader shows no signature and none is expected. Check it offline with `openssl cms -verify -binary -inform DER -content DOCUMENT -in DOCUMENT.p7s -certfile mert-torun-smime.pem -nointern -CAfile dtrust-sbr-root.pem -out /dev/null`.
 
 - **Verify**: offline with the command above, in the folder that holds the document, its `.p7s` file, `mert-torun-smime.pem` and `dtrust-sbr-root.pem`. The last two, my S/MIME certificate and the root certificate in PEM, are under Files on the [Verify](https://mtorun0x7cd.com/verify) page of my website.
 - **Issuer**: `dtrust-sbr-root.pem` holds the issuer's root, D-Trust SBR Root CA 1 2022; the intermediate D-Trust SBR CA 1-22-1 2022 is read from the `.p7s`. The Verify page gives the root's SHA-256 fingerprint and links the documents in which D-Trust itself and the request to Mozilla's root store give the same one.
-- **After expiry**: the command checks the certificate at the current time, so it fails once the certificate has expired on 2027-06-21. To check a signature made before that date, add `-attime` followed by the time of signing in seconds since 1970-01-01 UTC.
+- **After expiry**: the command checks the certificate at the current time, so it fails once the certificate has expired. To check a signature made before then, add `-attime` followed by the time of signing in seconds since 1970-01-01 UTC.
 - **Certificate fingerprint**: confirm the certificate for `info@mtorun0x7cd.com` (issued by D-Trust SBR CA 1-22-1 2022) against its SHA-256 fingerprint before trusting it; the Verify page gives the same one, so that you can compare it independently of this account:
 
     ```text
