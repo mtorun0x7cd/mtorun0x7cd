@@ -201,5 +201,26 @@ make_commit
 git -C "$copy" rev-parse HEAD >"$copy/.git/shallow" || exit 2
 expect
 
+# The markdown case takes a stand-in for npx, which would load the linter from
+# the network. It prints the banner the check waits for and finds a fault as soon
+# as it is given a glob or a file under .tmp.nosync/, which git ignores.
+check=markdown
+mkdir "$run/bin" || exit 2
+# shellcheck disable=SC2016 # the stand-in expands these when it runs
+if ! { printf '%s\n' '#!/bin/sh' 'echo "markdownlint-cli2 v${2#*@} (stand-in)"' 'shift 2' 'for file; do' \
+        'case $file in *"*"* | .tmp.nosync/*) exit 1 ;; esac' 'done' >"$run/bin/npx" && chmod +x "$run/bin/npx"; }; then
+    echo "test-check: the stand-in for npx could not be written; nothing was tested" >&2
+    exit 2
+fi
+
+name="a fault in an ignored file" want=0
+new_copy
+if ! { mkdir "$copy/.tmp.nosync" && echo '#No heading' >"$copy/.tmp.nosync/draft.md"; }; then
+    echo "test-check: the file of case '$name' could not be written; nothing was tested" >&2
+    exit 2
+fi
+make_repository
+PATH="$run/bin:$PATH" expect
+
 echo "test-check: $n cases in $run"
 exit "$status"

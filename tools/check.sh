@@ -6,8 +6,9 @@
 # workstation and in the workflows under .github/workflows/, which call this
 # script, so that each check is written once.
 #
-#   tools/check.sh markdown   lint the Markdown files with markdownlint-cli2 and
-#                             the rules of .markdownlint.jsonc (needs npx)
+#   tools/check.sh markdown   lint the tracked Markdown files with
+#                             markdownlint-cli2 and the rules of
+#                             .markdownlint.jsonc (needs npx)
 #   tools/check.sh readme     README.md carries no {{TOKEN}} placeholder
 #   tools/check.sh setup      no file keeps a placeholder, a TEMPLATE: comment
 #                             or a setup file of the project template, and no
@@ -46,16 +47,25 @@ GITLEAKS=${GITLEAKS:-gitleaks}
 
 cd "$(dirname "$0")/.." || exit 2
 
-# npx also exits 1 when it cannot fetch or start the tool, so an exit code
-# counts only once the pinned markdownlint-cli2 has printed its banner, which
-# opens its standard output.
+# The files are the ones git tracks: a glob would also read what lies ignored
+# under .tmp.nosync/, and a fault there is none of this repository. npx also
+# exits 1 when it cannot fetch or start the tool, so an exit code counts only
+# once the pinned markdownlint-cli2 has printed its banner, which opens its
+# standard output.
 check_markdown() {
     if ! command -v npx >/dev/null 2>&1; then
         echo "markdown: npx is not installed; nothing was linted" >&2
         return 2
     fi
-    local rc=0 report
-    report=$(npx --yes "markdownlint-cli2@${MARKDOWNLINT_VERSION}" "**/*.md") || rc=$?
+    local rc=0 report file files=()
+    while IFS= read -r -d '' file; do
+        files+=("$file")
+    done < <(git ls-files -z -- '*.md')
+    if [ "${#files[@]}" -eq 0 ]; then
+        echo "markdown: git lists no Markdown file; nothing was linted" >&2
+        return 2
+    fi
+    report=$(npx --yes "markdownlint-cli2@${MARKDOWNLINT_VERSION}" "${files[@]}") || rc=$?
     if [ -n "$report" ]; then
         printf '%s\n' "$report"
     fi
