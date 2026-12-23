@@ -13,7 +13,7 @@ This repository holds the content of a public GitHub profile. It contains no dep
 
 ## How to report
 
-Use GitHub's private vulnerability reporting (the Security tab, then Report a vulnerability), or write to <info@mtorun0x7cd.com>, naming the file, the problem and how to see it. You can encrypt your report with S/MIME to my certificate, which is on the [Verify](https://mtorun0x7cd.com/verify) page of my website; check it against the SHA-256 fingerprint in the profile README before use.
+Use GitHub's [private vulnerability reporting](https://github.com/mtorun0x7cd/mtorun0x7cd/security/advisories/new), or write to <info@mtorun0x7cd.com>, naming the file, the problem and how to see it. You can encrypt your report with S/MIME to my certificate, which is on the [Verify](https://mtorun0x7cd.com/verify) page of my website; check it against the SHA-256 fingerprint in the profile README before use.
 
 ## What is not a vulnerability
 
