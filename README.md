@@ -91,7 +91,7 @@ I usually sign the documents I issue, and I sign the commits and tags I push to 
 
 ## Support & Sponsorship
 
-If you find my work valuable, you can support it:
+The [Support](https://mtorun0x7cd.com/support) page of my website says what contributions go towards. If you find my work valuable, you can support it here:
 
 - **[GitHub Sponsors](https://github.com/sponsors/mtorun0x7cd)**: one-off or monthly, through a GitHub account.
 - **[Buy Me a Coffee](https://buymeacoffee.com/mtorun0x7cd)**: one-off, with or without an account, or monthly.
