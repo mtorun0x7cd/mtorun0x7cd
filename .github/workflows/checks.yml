@@ -64,9 +64,7 @@ jobs:
         with:
           persist-credentials: false
 
-      # The served SVGs are rendered on a workstation by docs/render.sh, which
-      # needs macOS; this job checks what was committed.
-      - name: Check that the banner is self-contained and its motion is bounded
+      - name: Check that the banner is drawn from flat shapes alone
         run: tools/check.sh banner
 
       - name: Check that every link into the repository leads to a file and every named address to its target

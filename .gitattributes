@@ -10,7 +10,6 @@
 *.toml         text eol=lf
 *.jsonc        text eol=lf
 *.sh           text eol=lf
-*.py           text eol=lf
 *.svg          text eol=lf
 *.txt          text eol=lf
 .editorconfig  text eol=lf
@@ -20,9 +19,8 @@
 # Binary assets.
 *.png  binary
 
-# The banner and the scripts that render it are documentation;
-# the check script and the hook are tooling of the repository. None of them
-# counts as its code.
+# The pictures are documentation; the check script and the hook are tooling of
+# the repository. None of them counts as its code.
 docs/**       linguist-documentation
 tools/**      -linguist-detectable
 .githooks/*   -linguist-detectable

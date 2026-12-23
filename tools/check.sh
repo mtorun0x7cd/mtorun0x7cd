@@ -13,13 +13,9 @@
 #                             or a setup file of the project template, and no
 #                             file but README.md, which lists the template
 #                             among the repositories, names it
-#   tools/check.sh banner     the served banners are self-contained,
-#                             every animation of the master and of each served
-#                             banner ends within five seconds and rests under
-#                             prefers-reduced-motion, each served banner matches
-#                             its master, and the README describes the banner
-#                             in the words of its master (needs python3); its
-#                             regression cases are tools/test-check.sh
+#   tools/check.sh banner     the banner is drawn from flat shapes alone, so that
+#                             it needs no typeface, loads nothing and stands
+#                             still (needs python3)
 #   tools/check.sh links      every link and picture of the Markdown files that
 #                             points into this repository leads to a file it
 #                             holds, and a link that names its target in its
@@ -116,198 +112,44 @@ check_setup() {
     return "$status"
 }
 
-# An SVG that GitHub shows through <img> or <picture> loads nothing: no font,
-# no external file, no script. The served files must therefore carry their text
-# as outlines and every colour as a literal. Their animation must end within
-# five seconds, the bound of WCAG 2.2 success criterion 2.2.2 for moving
-# content without a pause control, and stop under prefers-reduced-motion, where
-# each element shows its final state. This holds for each served file on its
-# own, since that is what GitHub shows, and each must carry the animated rules
-# and keyframes of the master unchanged. The README's alternative text of the
-# banner is the <title> of its master, word for word.
+# GitHub shows the banner through <img>, where an SVG loads nothing, and one file
+# serves the light and the dark page, so it brings its own ground. It is drawn
+# from flat shapes alone: without text it needs no typeface, and without a style
+# sheet, a script or an animation nothing in it moves.
 check_banner() {
     if ! command -v "$PYTHON" >/dev/null 2>&1; then
         echo "banner: $PYTHON is not installed; nothing was checked" >&2
         return 2
     fi
     "$PYTHON" -B - <<'PYEOF'
-import html
 import re
 import sys
 import xml.etree.ElementTree as ET
 
-SVG = "{http://www.w3.org/2000/svg}"
-MASTER = "docs/social_preview.svg"
-SERVED = ["docs/social_preview_light.svg", "docs/social_preview_dark.svg"]
-FORBIDDEN_TAGS = {"text", "image", "foreignObject", "script", "style-sheet", "iframe"}
-LIMIT = 5.0
-findings = []
-
-
-def seconds(value):
-    value = value.strip()
-    if value.endswith("ms"):
-        return float(value[:-2]) / 1000
-    if value.endswith("s"):
-        return float(value[:-1])
-    raise ValueError(f"not a time: {value!r}")
-
-
-def blocks(css):
-    """Top-level (prelude, body) pairs, nested braces kept in the body."""
-    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
-    out, i = [], 0
-    while True:
-        j = css.find("{", i)
-        if j < 0:
-            return out
-        depth, k = 1, j + 1
-        while depth:
-            if k >= len(css):
-                raise ValueError("unbalanced braces in <style>")
-            depth += {"{": 1, "}": -1}.get(css[k], 0)
-            k += 1
-        out.append((css[i:j].strip(), css[j + 1:k - 1].strip()))
-        i = k
-
-
-def declarations(body):
-    out = {}
-    for part in body.split(";"):
-        if ":" in part:
-            name, _, value = part.partition(":")
-            out[name.strip()] = value.strip()
-    return out
-
+BANNER = "docs/banner.svg"
+SHAPES = {"svg", "g", "rect"}
+ATTRIBUTES = {"width", "height", "viewBox", "shape-rendering", "x", "y", "fill"}
 
 try:
-    trees = {path: ET.parse(path) for path in [MASTER, *SERVED]}
-    readme = open("README.md", encoding="utf-8").read()
+    drawing = list(ET.parse(BANNER).iter())
 except (OSError, ET.ParseError) as error:
-    print(f"banner: {error}; nothing was checked", file=sys.stderr)
+    print(f"banner: {BANNER}: {error}; nothing was checked", file=sys.stderr)
     sys.exit(2)
 
-for path in SERVED:
-    root = trees[path].getroot()
-    if root.find(f"{SVG}title") is None or not (root.find(f"{SVG}title").text or "").strip():
-        findings.append(f"{path}: no <title>")
-    for el in root.iter():
-        tag = el.tag.replace(SVG, "")
-        if tag in FORBIDDEN_TAGS:
-            findings.append(f"{path}: a <{tag}> element, which an image cannot render as drawn")
-        for name, value in el.attrib.items():
-            if name.endswith("href") and not value.startswith("#"):
-                findings.append(f"{path}: <{tag} {name}={value!r}> loads a file")
-            if "var(" in value:
-                findings.append(f"{path}: <{tag} {name}> keeps a CSS custom property")
-    css = "".join(el.text or "" for el in root.iter(f"{SVG}style"))
-    for needle in ("var(", "@import", "@font-face", "url(http", "url(//"):
-        if needle in css:
-            findings.append(f"{path}: the style sheet keeps {needle!r}")
-
-# Timing and reduced motion, read from every banner: the master, and each
-# served file, which is what GitHub shows. Only longhands are read; the
-# shorthand, an !important, an animation property inside any other at-rule, an
-# animation in a style attribute and SMIL animation elements are findings,
-# because each would move the banner past what this check bounds.
-SMIL_TAGS = {"animate", "animateTransform", "animateMotion", "set", "discard"}
-
-
-def squeeze(text):
-    return re.sub(r"\s+", "", text).replace(";}", "}").rstrip(";")
-
-
-def timing(path):
-    """Animated selectors with their longhands, the selectors that rest under
-    prefers-reduced-motion, and the keyframes, each body squeezed."""
-    root = trees[path].getroot()
-    css = "".join(el.text or "" for el in root.iter(f"{SVG}style"))
-    for el in root.iter():
-        tag = el.tag.replace(SVG, "")
-        if tag in SMIL_TAGS:
-            findings.append(f"{path}: a SMIL <{tag}> element, whose motion this check does not bound")
-        if "animation" in el.get("style", ""):
-            findings.append(f"{path}: <{tag} style=...> sets an animation, which this check does not bound")
-    classes, resting, keyframes = {}, set(), {}
-    for prelude, body in blocks(css):
-        if prelude.startswith("@keyframes"):
-            keyframes[prelude.split(None, 1)[1].strip()] = squeeze(body)
-        elif prelude.startswith("@media") and "prefers-reduced-motion: reduce" in prelude:
-            for inner, inner_body in blocks(body):
-                decl = declarations(inner_body)
-                if decl.get("animation", "").split()[:1] == ["none"]:
-                    resting.update(s.strip() for s in inner.split(","))
-                if any(name.startswith("animation") and (name, value) != ("animation", "none") for name, value in decl.items()):
-                    findings.append(f"{path}: {inner} sets an animation under prefers-reduced-motion")
-        elif prelude.startswith("@"):
-            if "animation" in body:
-                findings.append(f"{path}: an animation inside {prelude}, which this check does not bound")
-        else:
-            decl = declarations(body)
-            if "animation" in decl:
-                findings.append(f"{path}: {prelude} uses the animation shorthand; write the longhands, which this check reads")
-            for name, value in decl.items():
-                if name.startswith("animation") and "!important" in value:
-                    findings.append(f"{path}: {prelude} marks {name} !important, which would outrank prefers-reduced-motion")
-            # A list of selectors styles each of them; a later rule wins, as in CSS.
-            for selector in prelude.split(","):
-                classes.setdefault(selector.strip(), {}).update(decl)
-    animated = {
-        s: {k: squeeze(v) for k, v in d.items() if k.startswith("animation")}
-        for s, d in classes.items()
-        if d.get("animation-name", "none") != "none" or "animation" in d
-    }
-    if not animated:
-        findings.append(f"{path}: no animated rule found; the check would hold over nothing")
-    for selector, decl in animated.items():
-        if selector not in resting:
-            findings.append(f"{path}: {selector} keeps moving under prefers-reduced-motion")
-        count = decl.get("animation-iteration-count", "1")
-        if count == "infinite":
-            findings.append(f"{path}: {selector} repeats without end")
-            continue
-        try:
-            stop = seconds(decl.get("animation-delay", "0s")) + seconds(decl.get("animation-duration", "0s")) * float(count)
-        except ValueError as error:
-            findings.append(f"{path}: {selector}: {error}")
-            continue
-        if stop > LIMIT:
-            findings.append(f"{path}: {selector} ends after {stop:.2f} s, beyond {LIMIT:.0f} s")
-    used = {d.get("animation-name") for d in animated.values()}
-    return animated, resting & set(animated), {k: v for k, v in keyframes.items() if k in used}
-
-
-try:
-    reference = timing(MASTER)
-    served = {path: timing(path) for path in SERVED}
-except (ValueError, IndexError) as error:
-    print(f"banner: {error}; nothing was checked", file=sys.stderr)
-    sys.exit(2)
-animated = reference[0]
-# A served banner is rendered from the master: the same animated rules with the
-# same values, the same resting set and the same keyframes, or it is stale.
-for path, (served_animated, served_resting, served_keyframes) in served.items():
-    for what, mine, theirs in (
-        ("animated rules", served_animated, reference[0]),
-        ("selectors resting under reduced motion", served_resting, reference[1]),
-        ("keyframes", served_keyframes, reference[2]),
-    ):
-        if mine != theirs:
-            findings.append(f"{path}: its {what} differ from those of {MASTER}; render again")
-
-title = (trees[MASTER].getroot().find(f"{SVG}title").text or "").strip()
-alts = [html.unescape(m) for m in re.findall(r'<img src="docs/social_preview_light\.png" alt="([^"]*)"', readme)]
-if len(alts) != 1:
-    findings.append(f"README.md: {len(alts)} banner images with an alternative text, one expected")
-elif alts[0] != title:
-    findings.append("README.md: the banner's alternative text differs from the <title> of docs/social_preview.svg")
-
+findings = []
+for element in drawing:
+    tag = element.tag.replace("{http://www.w3.org/2000/svg}", "")
+    if tag not in SHAPES:
+        findings.append(f"a <{tag}> element, which is no flat shape")
+    for name, value in element.attrib.items():
+        if name not in ATTRIBUTES or (name == "fill" and not re.fullmatch("#[0-9a-f]{6}", value)):
+            findings.append(f"<{tag} {name}={value!r}>, which is no size, place or literal colour")
 for finding in findings:
-    print(finding, file=sys.stderr)
+    print(f"{BANNER}: {finding}", file=sys.stderr)
 if findings:
     print(f"banner: {len(findings)} finding(s)", file=sys.stderr)
     sys.exit(1)
-print(f"banner: {len(SERVED)} banners are self-contained; in the master and in each banner {len(animated)} animated rules end within {LIMIT:.0f} s, rest under reduced motion and match")
+print(f"banner: {BANNER} is drawn from {len(drawing)} flat shapes and groups alone")
 PYEOF
     local rc=$?
     case $rc in

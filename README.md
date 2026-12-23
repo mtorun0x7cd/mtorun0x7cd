@@ -4,11 +4,7 @@ SPDX-License-Identifier: MIT
 -->
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/social_preview_dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="docs/social_preview_light.svg" />
-    <img src="docs/social_preview_light.png" alt="A zsh session in a terminal window of 56 by 11 characters, at the prompt of the user mtorun0x7cd. whoami prints mtorun0x7cd; git config user.name prints Mert Torun; cat focus.txt prints Verification of Safety-Critical Systems and Information Security; ls works/ lists bachelors-thesis, masters-thesis and working-paper. A cursor rests at the next prompt. Below the window, a label reads @mtorun0x7cd." width="880" />
-  </picture>
+  <img src="docs/banner.svg" alt="mtorun0x7cd" width="846" />
 </p>
 
 # Mert Torun, M.Sc. <!-- markdownlint-disable-line MD026 -->
