@@ -2,11 +2,12 @@
 # SPDX-FileCopyrightText: 2026 Mert Torun
 # SPDX-License-Identifier: MIT
 #
-# Regression cases of `tools/check.sh banner`, `readme` and `setup`: each case
-# copies the tracked files of the working tree, breaks one thing in the copy,
-# runs one check on it and expects the exit code given below, so that a gap in
-# the check shows as a case that passes when it should not. The unchanged copy
-# must give 0, and an argument the script does not know must give 2.
+# Regression cases of `tools/check.sh banner`, `readme`, `setup` and `secrets`:
+# each case copies the tracked files of the working tree, breaks one thing in
+# the copy or in the repository made of it, runs one check on it and expects the
+# exit code given below, so that a gap in the check shows as a case that passes
+# when it should not. The unchanged copy must give 0, and an argument the script
+# does not know must give 2.
 #
 #   tools/test-check.sh
 #
@@ -14,7 +15,8 @@
 # TEST_CHECK_WORK where that is set, one new directory per run, and kept there.
 # Each copy is made a git repository of its own with every file in its index,
 # because the setup check searches the tracked files with git grep, and a copy
-# without one would search the repository around it instead.
+# without one would search the repository around it instead. One secrets case
+# leaves its copy without one, to see that the check refuses it.
 # Needs git, tar and python3 (or $PYTHON).
 #
 # Exit status: 0 every case gave its expected exit code; 1 at least one did
@@ -78,13 +80,9 @@ cases=(
 
 status=0
 n=0
-for entry in "${cases[@]}"; do
-    name=${entry%%|*}
-    rest=${entry#*|}
-    check=${rest%%|*}
-    rest=${rest#*|}
-    want=${rest%%|*}
-    change=${rest#*|}
+
+# Copy the tracked files into a new folder, named in $copy.
+new_copy() {
     n=$((n + 1))
     copy="$run/case$n"
     mkdir -p "$copy" || exit 2
@@ -92,6 +90,48 @@ for entry in "${cases[@]}"; do
         echo "test-check: the tracked files could not be copied; nothing was tested" >&2
         exit 2
     fi
+}
+
+# Make the copy a git repository with every file in its index.
+make_repository() {
+    if ! { git -C "$copy" init -q && git -C "$copy" add -A; } >"$copy.git.out" 2>&1; then
+        echo "test-check: the copy of case '$name' could not be made a git repository; nothing was tested" >&2
+        exit 2
+    fi
+}
+
+# Commit the index of the copy. commit-tree runs no hook and signs nothing, so
+# the settings of the machine do not reach the case.
+make_commit() {
+    local tree commit
+    if ! { tree=$(git -C "$copy" write-tree) &&
+        commit=$(git -C "$copy" -c user.name=test -c user.email=test@example.org commit-tree -m test "$tree") &&
+        git -C "$copy" update-ref HEAD "$commit"; } 2>>"$copy.git.out"; then
+        echo "test-check: the copy of case '$name' could not be committed; nothing was tested" >&2
+        exit 2
+    fi
+}
+
+# Run the check $check on the copy and compare its exit code with $want.
+expect() {
+    local rc=0
+    bash "$copy/tools/check.sh" "$check" </dev/null >"$copy.out" 2>&1 || rc=$?
+    if [ "$rc" -eq "$want" ]; then
+        echo "ok    $check, $name: exit $rc"
+    else
+        echo "FAIL  $check, $name: exit $rc, expected $want (output in $copy.out)"
+        status=1
+    fi
+}
+
+for entry in "${cases[@]}"; do
+    name=${entry%%|*}
+    rest=${entry#*|}
+    check=${rest%%|*}
+    rest=${rest#*|}
+    want=${rest%%|*}
+    change=${rest#*|}
+    new_copy
     if ! (cd "$copy" && "$PYTHON" -B -c "
 import sys
 def edit(path, old, new, count=-1):
@@ -104,18 +144,54 @@ $change
         echo "test-check: case '$name' could not be set up; nothing was tested" >&2
         exit 2
     fi
-    if ! { git -C "$copy" init -q && git -C "$copy" add -A; } >"$copy.git.out" 2>&1; then
-        echo "test-check: the copy of case '$name' could not be made a git repository; nothing was tested" >&2
-        exit 2
-    fi
-    rc=0
-    bash "$copy/tools/check.sh" "$check" </dev/null >"$copy.out" 2>&1 || rc=$?
-    if [ "$rc" -eq "$want" ]; then
-        echo "ok    $check, $name: exit $rc"
-    else
-        echo "FAIL  $check, $name: exit $rc, expected $want (output in $copy.out)"
-        status=1
-    fi
+    make_repository
+    expect
 done
+
+# The secrets cases differ in the repository around the files. gitleaks exits 0
+# when it has read no commit, so a stand-in that always exits 0 takes its place:
+# a case that expects 2 holds only if check.sh refuses before it runs gitleaks.
+# A shallow clone is one whose .git/shallow names the commits it was cut at.
+check=secrets
+if ! { printf '#!/bin/sh\nexit 0\n' >"$run/gitleaks" && chmod +x "$run/gitleaks"; }; then
+    echo "test-check: the stand-in for gitleaks could not be written; nothing was tested" >&2
+    exit 2
+fi
+export GITLEAKS="$run/gitleaks"
+
+name="the whole history" want=0
+new_copy
+make_repository
+make_commit
+expect
+
+# The copies lie inside this repository, so git is kept from looking above them.
+name="a folder that is no repository" want=2
+new_copy
+GIT_CEILING_DIRECTORIES=$run expect
+
+name="a folder inside another repository" want=2
+new_copy
+make_repository
+make_commit
+if ! { mkdir "$copy/inside" && cp -R "$copy/tools" "$copy/inside/"; }; then
+    echo "test-check: the folder of case '$name' could not be made; nothing was tested" >&2
+    exit 2
+fi
+copy="$copy/inside"
+expect
+
+name="a repository without a commit" want=2
+new_copy
+make_repository
+expect
+
+name="a shallow clone" want=2
+new_copy
+make_repository
+make_commit
+git -C "$copy" rev-parse HEAD >"$copy/.git/shallow" || exit 2
+expect
+
 echo "test-check: $n cases in $run"
 exit "$status"
