@@ -44,6 +44,16 @@ base=${TEST_CHECK_WORK:-"$root/.tmp.nosync/test-check"}
 mkdir -p "$base" || exit 2
 run=$(mktemp -d "$base/run.XXXXXX") || exit 2
 
+# The tracked files go into one archive, from which every copy is unpacked. A
+# pipe from one tar to another would fail now and then on a busy machine: the
+# reader ends at the end mark of the archive, and the writer, still busy with
+# the padding after it, then reports an error although the copy is whole.
+archive=$run/files.tar
+if ! git ls-files -z | tar --null -T - -cf "$archive"; then
+    echo "test-check: the tracked files could not be read; nothing was tested" >&2
+    exit 2
+fi
+
 # Each case: its name, the argument given to check.sh, the exit code expected,
 # and a Python statement that changes the copy in the current directory.
 # edit(path, old, new) replaces one occurrence and fails when the text is not
@@ -81,12 +91,12 @@ cases=(
 status=0
 n=0
 
-# Copy the tracked files into a new folder, named in $copy.
+# Unpack the tracked files into a new folder, named in $copy.
 new_copy() {
     n=$((n + 1))
     copy="$run/case$n"
     mkdir -p "$copy" || exit 2
-    if ! git ls-files -z | tar --null -T - -cf - | tar -xf - -C "$copy"; then
+    if ! tar -xf "$archive" -C "$copy"; then
         echo "test-check: the tracked files could not be copied; nothing was tested" >&2
         exit 2
     fi
