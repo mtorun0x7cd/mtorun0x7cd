@@ -100,6 +100,14 @@ new_copy() {
     fi
 }
 
+# Add a file with one line to the copy.
+plant() { # <path> <line>
+    if ! { mkdir -p "$(dirname "$copy/$1")" && printf '%s\n' "$2" >"$copy/$1"; }; then
+        echo "test-check: the file of case '$name' could not be written; nothing was tested" >&2
+        exit 2
+    fi
+}
+
 # Make the copy a git repository with every file in its index.
 make_repository() {
     if ! { git -C "$copy" init -q && git -C "$copy" add -A; } >"$copy.git.out" 2>&1; then
@@ -157,11 +165,16 @@ $change
 done
 
 # The secrets cases differ in the repository around the files. gitleaks exits 0
-# when it has read no commit, so a stand-in that always exits 0 takes its place:
+# when it has read no commit, so a stand-in that does the same takes its place:
 # a case that expects 2 holds only if check.sh refuses before it runs gitleaks.
+# The stand-in takes a committed file named planted.txt for a secret and ends
+# with the exit code check.sh asks for, as gitleaks does.
 # A shallow clone is one whose .git/shallow names the commits it was cut at.
 check=secrets
-if ! { printf '#!/bin/sh\nexit 0\n' >"$run/gitleaks" && chmod +x "$run/gitleaks"; }; then
+# shellcheck disable=SC2016 # the stand-in expands these when it runs
+if ! { printf '%s\n' '#!/bin/sh' 'git ls-tree -r --name-only HEAD | grep -qx planted.txt || exit 0' \
+        'while [ "$#" -gt 1 ]; do' '[ "$1" = --exit-code ] && exit "$2"' 'shift' 'done' 'exit 1' >"$run/gitleaks" &&
+    chmod +x "$run/gitleaks"; }; then
     echo "test-check: the stand-in for gitleaks could not be written; nothing was tested" >&2
     exit 2
 fi
@@ -169,6 +182,13 @@ export GITLEAKS="$run/gitleaks"
 
 name="the whole history" want=0
 new_copy
+make_repository
+make_commit
+expect
+
+name="a secret in the history" want=1
+new_copy
+plant planted.txt 'planted'
 make_repository
 make_commit
 expect
@@ -201,26 +221,51 @@ make_commit
 git -C "$copy" rev-parse HEAD >"$copy/.git/shallow" || exit 2
 expect
 
-# The markdown case takes a stand-in for npx, which would load the linter from
+# The markdown cases take a stand-in for npx, which would load the linter from
 # the network. It prints the banner the check waits for and finds a fault as soon
-# as it is given a glob or a file under .tmp.nosync/, which git ignores.
+# as it is given a glob, a file under .tmp.nosync/, which git ignores, or a file
+# with a heading that lacks its space.
 check=markdown
 mkdir "$run/bin" || exit 2
 # shellcheck disable=SC2016 # the stand-in expands these when it runs
 if ! { printf '%s\n' '#!/bin/sh' 'echo "markdownlint-cli2 v${2#*@} (stand-in)"' 'shift 2' 'for file; do' \
-        'case $file in *"*"* | .tmp.nosync/*) exit 1 ;; esac' 'done' >"$run/bin/npx" && chmod +x "$run/bin/npx"; }; then
+        'case $file in *"*"* | .tmp.nosync/*) exit 1 ;; esac' 'grep -q "^#[^# ]" "$file" && exit 1' 'done' 'exit 0' >"$run/bin/npx" && chmod +x "$run/bin/npx"; }; then
     echo "test-check: the stand-in for npx could not be written; nothing was tested" >&2
     exit 2
 fi
 
 name="a fault in an ignored file" want=0
 new_copy
-if ! { mkdir "$copy/.tmp.nosync" && echo '#No heading' >"$copy/.tmp.nosync/draft.md"; }; then
-    echo "test-check: the file of case '$name' could not be written; nothing was tested" >&2
-    exit 2
-fi
+plant .tmp.nosync/draft.md '#No heading'
 make_repository
 PATH="$run/bin:$PATH" expect
+
+name="a fault in a tracked file" want=1
+new_copy
+plant docs/draft.md '#No heading'
+make_repository
+PATH="$run/bin:$PATH" expect
+
+# The reuse cases take a stand-in for reuse, which Python would have to install.
+# It prints the key the check waits for and finds a file without a licence where
+# the copy holds one named unlicensed.txt.
+check=reuse
+if ! { printf '%s\n' '#!/bin/sh' "echo '\"non_compliant\":'" '[ ! -e unlicensed.txt ]' >"$run/reuse" && chmod +x "$run/reuse"; }; then
+    echo "test-check: the stand-in for reuse could not be written; nothing was tested" >&2
+    exit 2
+fi
+export REUSE="$run/reuse"
+
+name="unchanged" want=0
+new_copy
+make_repository
+expect
+
+name="a file without a licence" want=1
+new_copy
+plant unlicensed.txt 'no licence'
+make_repository
+expect
 
 echo "test-check: $n cases in $run"
 exit "$status"
