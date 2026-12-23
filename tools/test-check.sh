@@ -79,7 +79,7 @@ cases=(
     "README: alternative text drifts|banner|1|edit('README.md', 'A cursor rests at the next prompt.', 'A cursor blinks at the next prompt.')"
     "served light: broken XML|banner|2|edit('docs/social_preview_light.svg', '</svg>', '')"
     "unchanged|links|0|pass"
-    "README: a picture that is missing|links|1|os.remove('docs/badges/doi.svg')"
+    "README: a picture that is missing|links|1|os.remove('docs/social_preview_light.png')"
     "README: a misspelt path|links|1|edit('README.md', 'srcset=\"docs/social_preview_dark.svg\"', 'srcset=\"docs/social_preview_drak.svg\"')"
     "README: a digit of a DOI changed in the address|links|1|edit('README.md', '](https://doi.org/10.57684/COS-1494)', '](https://doi.org/10.57684/COS-1949)')"
     "README: a repository under another name|links|1|edit('README.md', '](https://github.com/mtorun0x7cd/raven-one-simulink)', '](https://github.com/mtorun0x7cd/raven-one)')"

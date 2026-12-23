@@ -13,7 +13,7 @@
 #                             or a setup file of the project template, and no
 #                             file but README.md, which lists the template
 #                             among the repositories, names it
-#   tools/check.sh banner     the served banner and badges are self-contained,
+#   tools/check.sh banner     the served banners are self-contained,
 #                             every animation of the master and of each served
 #                             banner ends within five seconds and rests under
 #                             prefers-reduced-motion, each served banner matches
@@ -131,7 +131,6 @@ check_banner() {
         return 2
     fi
     "$PYTHON" -B - <<'PYEOF'
-import glob
 import html
 import re
 import sys
@@ -140,7 +139,6 @@ import xml.etree.ElementTree as ET
 SVG = "{http://www.w3.org/2000/svg}"
 MASTER = "docs/social_preview.svg"
 SERVED = ["docs/social_preview_light.svg", "docs/social_preview_dark.svg"]
-BADGES = sorted(glob.glob("docs/badges/*.svg"))
 FORBIDDEN_TAGS = {"text", "image", "foreignObject", "script", "style-sheet", "iframe"}
 LIMIT = 5.0
 findings = []
@@ -183,15 +181,13 @@ def declarations(body):
 
 
 try:
-    if not BADGES:
-        raise OSError("no badge under docs/badges/")
-    trees = {path: ET.parse(path) for path in [MASTER, *SERVED, *BADGES]}
+    trees = {path: ET.parse(path) for path in [MASTER, *SERVED]}
     readme = open("README.md", encoding="utf-8").read()
 except (OSError, ET.ParseError) as error:
     print(f"banner: {error}; nothing was checked", file=sys.stderr)
     sys.exit(2)
 
-for path in [*SERVED, *BADGES]:
+for path in SERVED:
     root = trees[path].getroot()
     if root.find(f"{SVG}title") is None or not (root.find(f"{SVG}title").text or "").strip():
         findings.append(f"{path}: no <title>")
@@ -311,7 +307,7 @@ for finding in findings:
 if findings:
     print(f"banner: {len(findings)} finding(s)", file=sys.stderr)
     sys.exit(1)
-print(f"banner: {len(SERVED)} banners and {len(BADGES)} badges are self-contained; in the master and in each banner {len(animated)} animated rules end within {LIMIT:.0f} s, rest under reduced motion and match")
+print(f"banner: {len(SERVED)} banners are self-contained; in the master and in each banner {len(animated)} animated rules end within {LIMIT:.0f} s, rest under reduced motion and match")
 PYEOF
     local rc=$?
     case $rc in

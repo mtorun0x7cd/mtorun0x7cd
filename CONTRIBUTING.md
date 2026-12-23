@@ -19,7 +19,7 @@ The workflows run their checks through `tools/check.sh`, which runs them locally
 tools/check.sh
 ```
 
-The banner and the badges under `docs/` are rendered from their sources by `docs/render.sh`, on macOS; the served SVGs and PNGs are committed with the source they were rendered from. `tools/test-check.sh` breaks a copy of the repository in known ways and exits with 0 only when the checks answer each as expected.
+The banner under `docs/` is rendered from its source by `docs/render.sh`, on macOS; the served SVGs and PNGs are committed with the source they were rendered from. `tools/test-check.sh` breaks a copy of the repository in known ways and exits with 0 only when the checks answer each as expected.
 
 The pre-commit hook scans the staged changes for secrets with the rules of `.gitleaks.toml`. Enable it once per clone; it requires the `gitleaks` command-line tool:
 

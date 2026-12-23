@@ -20,7 +20,7 @@
 # Binary assets.
 *.png  binary
 
-# The banner, the badges and the scripts that render them are documentation;
+# The banner and the scripts that render it are documentation;
 # the check script and the hook are tooling of the repository. None of them
 # counts as its code.
 docs/**       linguist-documentation
