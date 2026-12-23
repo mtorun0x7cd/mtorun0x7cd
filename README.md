@@ -129,3 +129,4 @@ mtorun0x7cd
 - **Email**: [info@mtorun0x7cd.com](mailto:info@mtorun0x7cd.com)
 - **ORCID**: [orcid.org/0009-0003-7932-9043](https://orcid.org/0009-0003-7932-9043)
 - **LinkedIn**: [linkedin.com/in/mtorun0x7cd](https://www.linkedin.com/in/mtorun0x7cd)
+- **Instagram**: [instagram.com/iammtorun0x7cd](https://www.instagram.com/iammtorun0x7cd)
