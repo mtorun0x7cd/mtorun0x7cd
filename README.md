@@ -87,15 +87,28 @@ I usually sign the documents I issue, and I sign the commits and tags I push to 
 
 ---
 
-## Support & Sponsorship
+## Contact
 
-The [Support](https://mtorun0x7cd.com/support) page of my website says what contributions go towards. If you find my work valuable, you can support it here:
+**Mert Torun, M.Sc.**: Verification of Safety-Critical Systems · Information Security  
+mtorun0x7cd
+
+- **Website**: [mtorun0x7cd.com](https://mtorun0x7cd.com)
+- **Email**: [info@mtorun0x7cd.com](mailto:info@mtorun0x7cd.com)
+- **ORCID**: [orcid.org/0009-0003-7932-9043](https://orcid.org/0009-0003-7932-9043)
+- **LinkedIn**: [linkedin.com/in/mtorun0x7cd](https://www.linkedin.com/in/mtorun0x7cd)
+- **Instagram**: [instagram.com/iammtorun0x7cd](https://www.instagram.com/iammtorun0x7cd)
+
+---
+
+## Support my work
+
+Much of my work and many of my projects are freely accessible. Anyone who finds them useful can support them here; the [Support](https://mtorun0x7cd.com/support) page of my website says what contributions go towards. Any support is voluntary and given without anything in return. I do not ask anyone for it by message.
 
 - **[GitHub Sponsors](https://github.com/sponsors/mtorun0x7cd)**: one-off or monthly, through a GitHub account.
-- **[Buy Me a Coffee](https://buymeacoffee.com/mtorun0x7cd)**: one-off, with or without an account, or monthly.
-- **Cryptocurrency**:
+- **[Buy Me a Coffee](https://buymeacoffee.com/mtorun0x7cd)**: one-off, with or without an account, or monthly with an account.
+- **Cryptocurrencies**: a payment cannot be reversed, so compare the address your wallet shows with the one given here before you pay.
     <details>
-    <summary>View Bitcoin (BTC) &amp; Monero (XMR) Addresses</summary>
+    <summary>Bitcoin (BTC) and Monero (XMR) addresses</summary>
     <br>
 
     **Bitcoin (BTC)**:
@@ -111,16 +124,3 @@ The [Support](https://mtorun0x7cd.com/support) page of my website says what cont
     ```
 
     </details>
-
----
-
-## Contact
-
-**Mert Torun, M.Sc.**: Verification of Safety-Critical Systems · Information Security  
-mtorun0x7cd
-
-- **Website**: [mtorun0x7cd.com](https://mtorun0x7cd.com)
-- **Email**: [info@mtorun0x7cd.com](mailto:info@mtorun0x7cd.com)
-- **ORCID**: [orcid.org/0009-0003-7932-9043](https://orcid.org/0009-0003-7932-9043)
-- **LinkedIn**: [linkedin.com/in/mtorun0x7cd](https://www.linkedin.com/in/mtorun0x7cd)
-- **Instagram**: [instagram.com/iammtorun0x7cd](https://www.instagram.com/iammtorun0x7cd)
