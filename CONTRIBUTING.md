@@ -1,11 +1,11 @@
 # Contributing
 
-This repository backs my GitHub profile page. It is not a software project, is not a citable artefact, and does not accept feature contributions; the citable work lives in the repositories the profile indexes.
+This repository holds my GitHub profile page and does not take contributions; my publications are in the repositories the profile names.
 
 ## Reporting
 
 - **Security or integrity issues:** follow [`SECURITY.md`](SECURITY.md).
-- **Factual corrections** (a broken link, an out-of-date detail): write to <info@mtorun0x7cd.com>, naming the place, the correction and its source. Issues are disabled on this repository, and issue and pull request templates are absent by design.
+- **Factual corrections** (a broken link, an out-of-date detail): write to <info@mtorun0x7cd.com>, naming the place, the correction and its source. Issues are switched off in this repository.
 
 ## Commits
 

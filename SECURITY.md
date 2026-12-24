@@ -25,6 +25,6 @@ I will confirm receipt as soon as I have read your report; how long a fix takes 
 
 ## Signed artefacts
 
-The commits and tags that the owner of this account pushes to its repositories are signed with an SSH key, and GitHub renders them as Verified; a change merged on github.com carries GitHub's own signature instead. Documents issued by mtorun0x7cd are usually signed with an S/MIME certificate. Compiled binaries, installers and release archives are not signed (this is not code signing). Of the commits in repositories under other accounts, some carry my signature and others do not; a missing one there says nothing about a commit's origin.
+I sign the commits and tags I push to the repositories under this account with my SSH key, and GitHub marks them as Verified; a change merged on github.com carries GitHub's own signature instead. I usually sign the documents I issue with my S/MIME certificate. Compiled binaries, installers and release archives are not signed. Of my commits in repositories under other accounts, some carry my signature and others do not; a missing one there says nothing about a commit's origin.
 
 The fingerprints to compare the certificate and the key with stand in the [profile README](README.md#verify) and on the [Verify](https://mtorun0x7cd.com/verify) page of my website. The commands for checking a commit or a tag stand in both places too, the one for a document on that page.
