@@ -24,9 +24,9 @@
 #                             text leads to that target (needs python3)
 #   tools/check.sh reuse      every file carries its licence and copyright, as
 #                             REUSE 3.3 defines it (needs reuse, or $REUSE)
-#   tools/check.sh secrets    gitleaks finds no secret in the history, with the
-#                             rules of .gitleaks.toml (needs gitleaks, or
-#                             $GITLEAKS, and a clone with the whole history)
+#   tools/check.sh secrets    gitleaks finds no secret in the history, with its
+#                             own rules (needs gitleaks, or $GITLEAKS, and a
+#                             clone with the whole history)
 #   tools/check.sh all        each check above in turn (the default)
 #
 # This repository backs a profile page and is not a citable artefact, so it
@@ -304,7 +304,7 @@ check_secrets() {
         echo "secrets: the clone is shallow and lacks a part of the history; nothing was scanned" >&2
         return 2
     fi
-    "$GITLEAKS" git --no-banner --redact --exit-code 9 --config .gitleaks.toml . || rc=$?
+    "$GITLEAKS" git --no-banner --redact --exit-code 9 . || rc=$?
     case $rc in
         0) return 0 ;;
         9) echo "secrets: gitleaks found a potential secret in the history" >&2; return 1 ;;

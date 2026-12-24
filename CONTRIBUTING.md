@@ -21,7 +21,7 @@ tools/check.sh
 
 The banner is its own source, in two files that differ in their colours alone: `docs/banner.svg` for the dark page and `docs/banner-light.svg` for the light one. The file `docs/social_card.png` is the social preview, which is uploaded by hand in the settings of the repository. `tools/test-check.sh` breaks a copy of the repository in known ways and exits with 0 only when the checks answer each as expected.
 
-The pre-commit hook scans the staged changes for secrets with the rules of `.gitleaks.toml`. Enable it once per clone; it requires the `gitleaks` command-line tool:
+The pre-commit hook scans the staged changes for secrets. Enable it once per clone; it requires the `gitleaks` command-line tool:
 
 ```bash
 git config core.hooksPath .githooks
