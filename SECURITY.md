@@ -17,7 +17,7 @@ Use GitHub's [private vulnerability reporting](https://github.com/mtorun0x7cd/mt
 
 ## What is not a vulnerability
 
-Compiled binaries, installers and release archives carry no signature, as stated under Signed artefacts; their lack of one is not a vulnerability. Neither is an unsigned commit in a repository under another account, an upstream commit in a fork under this account, or a commit merged on github.com that carries GitHub's own signature, nor is a signature that fails to verify because the document was changed after signing: that is the check doing its work.
+Compiled binaries, installers and release archives carry no signature, as stated under Signed artefacts; their lack of one is not a vulnerability. Neither is an unsigned commit in a repository under another account, or a commit merged on github.com that carries GitHub's own signature, nor is a signature that fails to verify because the document was changed after signing: that is the check doing its work.
 
 ## What to expect
 
@@ -25,6 +25,6 @@ I will confirm receipt as soon as I have read your report; how long a fix takes 
 
 ## Signed artefacts
 
-The commits and tags that the owner of this account pushes to its repositories are signed with an SSH key, and GitHub renders them as Verified; a change merged on github.com carries GitHub's own signature instead. Documents issued by mtorun0x7cd are usually signed with an S/MIME certificate. Compiled binaries, installers and release archives are not signed (this is not code signing), and commits in repositories under other accounts are not signed.
+The commits and tags that the owner of this account pushes to its repositories are signed with an SSH key, and GitHub renders them as Verified; a change merged on github.com carries GitHub's own signature instead. Documents issued by mtorun0x7cd are usually signed with an S/MIME certificate. Compiled binaries, installers and release archives are not signed (this is not code signing). Of the commits in repositories under other accounts, some carry my signature and others do not; a missing one there says nothing about a commit's origin.
 
 The fingerprints to compare the certificate and the key with stand in the [profile README](README.md#verify) and on the [Verify](https://mtorun0x7cd.com/verify) page of my website. The commands for checking a commit or a tag stand in both places too, the one for a document on that page.
