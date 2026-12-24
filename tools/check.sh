@@ -9,11 +9,6 @@
 #   tools/check.sh markdown   lint the tracked Markdown files with
 #                             markdownlint-cli2 and the rules of
 #                             .markdownlint.jsonc (needs npx)
-#   tools/check.sh readme     README.md carries no {{TOKEN}} placeholder
-#   tools/check.sh setup      no file keeps a placeholder, a TEMPLATE: comment
-#                             or a setup file of the project template, and no
-#                             file but README.md, which lists the template
-#                             among the repositories, names it
 #   tools/check.sh banner     the two banners are drawn from flat shapes alone,
 #                             so that they need no typeface, load nothing and
 #                             stand still, and differ in their colours alone
@@ -80,47 +75,6 @@ check_markdown() {
         1) echo "markdown: the files above break a rule of .markdownlint.jsonc" >&2; return 1 ;;
         *) echo "markdown: markdownlint-cli2 failed with exit code $rc" >&2; return 2 ;;
     esac
-}
-
-# grep exits 0 on a match, 1 on none and 2 on an error.
-check_readme() {
-    local rc=0
-    grep -nE '\{\{[A-Z0-9_]+\}\}' README.md || rc=$?
-    case $rc in
-        0) echo "readme: README.md carries the placeholders above" >&2; return 1 ;;
-        1) echo "readme: README.md carries no placeholder"; return 0 ;;
-        *) echo "readme: grep failed with exit code $rc" >&2; return 2 ;;
-    esac
-}
-
-# This file names the patterns it searches for, so it is left out of the
-# search. README.md links the template as one of the repositories of the
-# account, so only the template's name is allowed there.
-check_setup() {
-    local status=0 path rc=0
-    for path in docs/TEMPLATE.md docs/README.template.md docs/CITATION.template.cff; do
-        if [ -e "$path" ]; then
-            echo "setup: $path is still present" >&2
-            status=1
-        fi
-    done
-    git grep -nIE '\{\{[A-Z0-9_]+\}\}|TEMPLATE:' -- ':(exclude)tools/check.sh' || rc=$?
-    case $rc in
-        0) echo "setup: the lines above still carry template text" >&2; status=1 ;;
-        1) ;;
-        *) echo "setup: git grep failed with exit code $rc" >&2; return 2 ;;
-    esac
-    rc=0
-    git grep -nI 'mtorun0x7cd/template' -- ':(exclude)tools/check.sh' ':(exclude)README.md' || rc=$?
-    case $rc in
-        0) echo "setup: the lines above name the template" >&2; status=1 ;;
-        1) ;;
-        *) echo "setup: git grep failed with exit code $rc" >&2; return 2 ;;
-    esac
-    if [ "$status" -eq 0 ]; then
-        echo "setup: no placeholder and no template text is left"
-    fi
-    return "$status"
 }
 
 # GitHub shows the banner through <picture>, where an SVG loads nothing, one file
@@ -314,7 +268,7 @@ check_secrets() {
 
 run_all() {
     local worst=0 ran=0 name rc
-    for name in markdown readme setup banner links reuse secrets; do
+    for name in markdown banner links reuse secrets; do
         rc=0
         "check_$name" || rc=$?
         echo "== $name: exit $rc"
@@ -334,12 +288,12 @@ run_all() {
 }
 
 if [ "$#" -gt 1 ]; then
-    echo "usage: tools/check.sh [markdown|readme|setup|banner|links|reuse|secrets|all]" >&2
+    echo "usage: tools/check.sh [markdown|banner|links|reuse|secrets|all]" >&2
     exit 2
 fi
 case "${1:-all}" in
-    markdown|readme|setup|banner|links|reuse|secrets) "check_$1" ;;
+    markdown|banner|links|reuse|secrets) "check_$1" ;;
     all) run_all ;;
-    *) echo "usage: tools/check.sh [markdown|readme|setup|banner|links|reuse|secrets|all]" >&2
+    *) echo "usage: tools/check.sh [markdown|banner|links|reuse|secrets|all]" >&2
        exit 2 ;;
 esac

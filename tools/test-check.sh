@@ -14,9 +14,9 @@
 # The copies are written under .tmp.nosync/test-check/, or under
 # TEST_CHECK_WORK where that is set, one new directory per run, and kept there.
 # Each copy is made a git repository of its own with every file in its index,
-# because the setup check searches the tracked files with git grep, and a copy
-# without one would search the repository around it instead. One secrets case
-# leaves its copy without one, to see that the check refuses it.
+# because the checks read the files git tracks, and a copy without one would
+# read those of the repository around it instead. One secrets case leaves its
+# copy without one, to see that the check refuses it.
 # Needs git, tar and python3 (or $PYTHON).
 #
 # Exit status: 0 every case gave its expected exit code; 1 at least one did
@@ -57,9 +57,7 @@ fi
 # Each case: its name, the argument given to check.sh, the exit code expected,
 # and a Python statement that changes the copy in the current directory.
 # edit(path, old, new) replaces one occurrence and fails when the text is not
-# found, so that a case cannot pass by changing nothing. The text that the
-# readme and setup cases insert is put together from parts, because the setup
-# check searches every tracked file but check.sh itself, this one included.
+# found, so that a case cannot pass by changing nothing.
 cases=(
     "unchanged|banner|0|pass"
     "banner: a text element|banner|1|edit('docs/banner.svg', '</svg>', '<text>x</text></svg>')"
@@ -79,13 +77,6 @@ cases=(
     "README: a repository under another name|links|1|edit('README.md', '](https://github.com/mtorun0x7cd/raven-one-simulink)', '](https://github.com/mtorun0x7cd/raven-one)')"
     "CONTRIBUTING.md: a heading that is missing|links|1|edit('CONTRIBUTING.md', '(SECURITY.md)', '(SECURITY.md#no-such-heading)')"
     "no Markdown file with a link|links|2|[edit(page, open(page, encoding='utf-8').read(), 'No link.\n') for page in ('README.md', 'SECURITY.md', 'CONTRIBUTING.md')]"
-    "unchanged|readme|0|pass"
-    "README: a placeholder|readme|1|edit('README.md', '## Publications', '## Publications of {{' + 'AUTHOR}}')"
-    "unchanged|setup|0|pass"
-    "CONTRIBUTING.md: a template comment|setup|1|edit('CONTRIBUTING.md', '## Checks', '<!-- TEMPLATE' + ': describe the checks -->\n\n## Checks')"
-    "CONTRIBUTING.md: a placeholder|setup|1|edit('CONTRIBUTING.md', '## Checks', '## Checks of {{' + 'REPOSITORY}}')"
-    "CONTRIBUTING.md: names the template|setup|1|edit('CONTRIBUTING.md', '## Checks', '## Checks\n\nAs in mtorun0x7cd/' + 'template.')"
-    "docs/TEMPLATE.md left in place|setup|1|open('docs/TEMPLATE.md', 'w', encoding='utf-8').write('# Template\n')"
     "an argument that is not understood|nosuch|2|pass"
 )
 

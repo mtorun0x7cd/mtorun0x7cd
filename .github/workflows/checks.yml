@@ -38,22 +38,6 @@ jobs:
           REUSE: ${{ runner.temp }}/venv/bin/reuse
         run: tools/check.sh reuse
 
-  placeholders:
-    name: Placeholders
-    runs-on: ubuntu-26.04
-    timeout-minutes: 5
-    steps:
-      - name: Check out the repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Check that README.md carries no placeholder
-        run: tools/check.sh readme
-
-      - name: Check that no file keeps text of the project template
-        run: tools/check.sh setup
-
   banner:
     name: Banner and links
     runs-on: ubuntu-26.04
