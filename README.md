@@ -10,15 +10,19 @@ SPDX-License-Identifier: MIT
   </picture>
 </p>
 
-# Mert Torun, M.Sc. <!-- markdownlint-disable-line MD026 -->
+# Mert Torun
 
-**Verification of Safety-Critical Systems · Information Security** <!-- markdownlint-disable-line MD036 -->
+M.Sc. Computer Science & Engineering (Technische Informatik)
 
-[Website: mtorun0x7cd.com](https://mtorun0x7cd.com) · [ORCID: 0009-0003-7932-9043](https://orcid.org/0009-0003-7932-9043) · [DOI: 10.57684/COS-1494](https://doi.org/10.57684/COS-1494) · [LinkedIn: mtorun0x7cd](https://www.linkedin.com/in/mtorun0x7cd)
+[Website: mtorun0x7cd.com](https://mtorun0x7cd.com) · [ORCID: 0009-0003-7932-9043](https://orcid.org/0009-0003-7932-9043) · [Working paper: 10.57684/COS-1494](https://doi.org/10.57684/COS-1494) · [LinkedIn: mtorun0x7cd](https://www.linkedin.com/in/mtorun0x7cd)
 
-How can one tell that a system does what it should, and nothing beyond that? For me, this question connects the verification of safety-critical systems with information security.
+How can one tell that a system does what it should, and nothing beyond that? With a brake or a lock, one wants to know before it matters. For me, this question connects the verification of safety-critical systems with information security.
 
-My working paper describes a method for checking, through simulation, measurement and system tests, whether the retrofitted test and diagnosis module of a light rail vehicle's anti-skid system is still functionally equivalent to the original design. My Master's thesis shows how open-source design tools run in ephemeral containers without root privileges, so that builds are reproducible on Windows, Linux and macOS. My Bachelor's thesis was concerned with how secure and how convenient it is to sign in without a password.
+My bachelor's thesis of 2021 was already concerned with how secure and how convenient it is to sign in without a password. The following year, Apple, Google and Microsoft jointly announced that they would use passkeys to make this kind of sign-in possible across devices and platforms.
+
+One and the same circuit design should give the same result on every computer. In my master's thesis, I show how open-source design tools run in ephemeral containers without root privileges, so that builds are reproducible on Windows, Linux and macOS.
+
+My working paper examines the opening question in the case of a light rail vehicle's anti-skid system, which keeps the wheels from locking under braking. The system's existing test and diagnosis module was retrofitted; the paper describes a method for checking, through simulation, measurement and system tests, whether the module is still functionally equivalent to the original design.
 
 The repositories below are work under this account, together with an upstream extension developed as the practical part of my Master's thesis. The account itself holds the repositories of the works listed under Publications, the conventions the other projects are built to, and archives of completed academic and engineering work, most of them student team projects. The archived projects are preserved as records rather than maintained as living tools, documented so that their methods and results remain legible after the work has closed.
 
