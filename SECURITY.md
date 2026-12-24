@@ -27,4 +27,4 @@ I will confirm receipt as soon as I have read your report; how long a fix takes 
 
 The commits and tags that the owner of this account pushes to its repositories are signed with an SSH key, and GitHub renders them as Verified; a change merged on github.com carries GitHub's own signature instead. Documents issued by mtorun0x7cd are usually signed with an S/MIME certificate. Compiled binaries, installers and release archives are not signed (this is not code signing), and commits in repositories under other accounts are not signed.
 
-The commands for checking a document, a commit or a tag, and the fingerprints to compare the certificate and the key with, stand in the [profile README](README.md#verify) and on the [Verify](https://mtorun0x7cd.com/verify) page of my website.
+The fingerprints to compare the certificate and the key with stand in the [profile README](README.md#verify) and on the [Verify](https://mtorun0x7cd.com/verify) page of my website. The commands for checking a commit or a tag stand in both places too, the one for a document on that page.
