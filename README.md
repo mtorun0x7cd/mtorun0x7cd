@@ -4,7 +4,10 @@ SPDX-License-Identifier: MIT
 -->
 
 <p align="center">
-  <img src="docs/banner.svg" alt="mtorun0x7cd" width="846" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/banner.svg" />
+    <img src="docs/banner-light.svg" alt="mtorun0x7cd" width="846" />
+  </picture>
 </p>
 
 # Mert Torun, M.Sc. <!-- markdownlint-disable-line MD026 -->

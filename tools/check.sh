@@ -14,9 +14,10 @@
 #                             or a setup file of the project template, and no
 #                             file but README.md, which lists the template
 #                             among the repositories, names it
-#   tools/check.sh banner     the banner is drawn from flat shapes alone, so that
-#                             it needs no typeface, loads nothing and stands
-#                             still (needs python3)
+#   tools/check.sh banner     the two banners are drawn from flat shapes alone,
+#                             so that they need no typeface, load nothing and
+#                             stand still, and differ in their colours alone
+#                             (needs python3)
 #   tools/check.sh links      every link and picture of the Markdown files that
 #                             points into this repository leads to a file it
 #                             holds, and a link that names its target in its
@@ -122,10 +123,11 @@ check_setup() {
     return "$status"
 }
 
-# GitHub shows the banner through <img>, where an SVG loads nothing, and one file
-# serves the light and the dark page, so it brings its own ground. It is drawn
-# from flat shapes alone: without text it needs no typeface, and without a style
-# sheet, a script or an animation nothing in it moves.
+# GitHub shows the banner through <picture>, where an SVG loads nothing, one file
+# for the dark page and one for the light. Both are drawn from flat shapes alone:
+# without text they need no typeface, and without a style sheet, a script or an
+# animation nothing in them moves. A change drawn in one file only would show
+# half the visitors another banner, so all but the colours is compared.
 check_banner() {
     if ! command -v "$PYTHON" >/dev/null 2>&1; then
         echo "banner: $PYTHON is not installed; nothing was checked" >&2
@@ -136,30 +138,34 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 
-BANNER = "docs/banner.svg"
+BANNERS = ("docs/banner.svg", "docs/banner-light.svg")
 SHAPES = {"svg", "g", "rect"}
 ATTRIBUTES = {"width", "height", "viewBox", "shape-rendering", "x", "y", "fill"}
 
-try:
-    drawing = list(ET.parse(BANNER).iter())
-except (OSError, ET.ParseError) as error:
-    print(f"banner: {BANNER}: {error}; nothing was checked", file=sys.stderr)
-    sys.exit(2)
-
 findings = []
-for element in drawing:
-    tag = element.tag.replace("{http://www.w3.org/2000/svg}", "")
-    if tag not in SHAPES:
-        findings.append(f"a <{tag}> element, which is no flat shape")
-    for name, value in element.attrib.items():
-        if name not in ATTRIBUTES or (name == "fill" and not re.fullmatch("#[0-9a-f]{6}", value)):
-            findings.append(f"<{tag} {name}={value!r}>, which is no size, place or literal colour")
+shapes = []
+for banner in BANNERS:
+    try:
+        drawing = list(ET.parse(banner).iter())
+    except (OSError, ET.ParseError) as error:
+        print(f"banner: {banner}: {error}; nothing was checked", file=sys.stderr)
+        sys.exit(2)
+    for element in drawing:
+        tag = element.tag.replace("{http://www.w3.org/2000/svg}", "")
+        if tag not in SHAPES:
+            findings.append(f"{banner}: a <{tag}> element, which is no flat shape")
+        for name, value in element.attrib.items():
+            if name not in ATTRIBUTES or (name == "fill" and not re.fullmatch("#[0-9a-f]{6}", value)):
+                findings.append(f"{banner}: <{tag} {name}={value!r}>, which is no size, place or literal colour")
+    shapes.append([(e.tag, {**e.attrib, "fill": "fill" in e.attrib}) for e in drawing])
+if shapes[0] != shapes[1]:
+    findings.append(f"{BANNERS[1]}: differs from {BANNERS[0]} in more than its colours")
 for finding in findings:
-    print(f"{BANNER}: {finding}", file=sys.stderr)
+    print(finding, file=sys.stderr)
 if findings:
     print(f"banner: {len(findings)} finding(s)", file=sys.stderr)
     sys.exit(1)
-print(f"banner: {BANNER} is drawn from {len(drawing)} flat shapes and groups alone")
+print(f"banner: {' and '.join(BANNERS)} are drawn from the same {len(shapes[0])} flat shapes and groups alone")
 PYEOF
     local rc=$?
     case $rc in

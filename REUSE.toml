@@ -12,10 +12,10 @@ precedence = "override"
 SPDX-FileCopyrightText = "2026 Mert Torun"
 SPDX-License-Identifier = "MIT"
 
-# The banner and the social preview of the repository. Both show the lettering
+# The two banners and the social preview of the repository. All show the lettering
 # mtorun0x7cd, which the MIT licence of the other files does not cover.
 [[annotations]]
-path = ["docs/banner.svg", "docs/social_card.png"]
+path = ["docs/banner.svg", "docs/banner-light.svg", "docs/social_card.png"]
 precedence = "override"
 SPDX-FileCopyrightText = "2026 Mert Torun"
 SPDX-License-Identifier = "LicenseRef-mtorun0x7cd-lettering"
