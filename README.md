@@ -65,17 +65,13 @@ I usually sign the documents I issue, and I sign the commits and tags I push to 
 
 - **Certificate fingerprint**: confirm the certificate for `info@mtorun0x7cd.com` (issued by D-Trust SBR CA 1-22-1 2022) against its SHA-256 fingerprint before trusting it; the Verify page gives the same one, so that you can compare it independently of this account:
 
-    ```text
-    11:BC:CF:B3:93:93:06:17:E5:95:87:8A:00:B3:82:43:AC:76:13:00:3E:3A:76:0E:98:B2:AA:05:BF:AD:55:A5
-    ```
+    <pre><code>11:BC:CF:B3:93:93:06:17:E5:95:87:8A:00:B3:82:43:AC:76:13:00:3E:3A:76:0E:98:B2:AA:05:BF:AD:55:A5</code></pre>
 
 **Code**: the commits and tags I push to the repositories under this account are signed with an SSH key; GitHub renders these as **Verified**. A change merged on github.com itself carries GitHub's own signature instead.
 
 - **Signing-key fingerprint**: the Ed25519 signing key is published at [`/users/mtorun0x7cd/ssh_signing_keys`](https://api.github.com/users/mtorun0x7cd/ssh_signing_keys); confirm it against its SHA-256 fingerprint:
 
-    ```text
-    SHA256:h0XIy0K+hRkQ921LjtoKu/jSPvvlP0r4BiAMuyEPIrI
-    ```
+    <pre><code>SHA256:h0XIy0K+hRkQ921LjtoKu/jSPvvlP0r4BiAMuyEPIrI</code></pre>
 
 - **How to check**: in a clone of this repository or of any repository of this account listed above, with `curl`, `jq` and Git, which checks SSH signatures since 2.34. The second command prints the fingerprint above; the third answers `Good "git" signature` and ends with 0 for a commit I pushed, or ends with 1 for a commit the key did not sign, such as a change merged on github.com. `verify-tag` checks a release tag the same way.
 
@@ -113,14 +109,10 @@ Much of my work and many of my projects are freely accessible. Anyone who finds 
 
     **Bitcoin (BTC)**:
 
-    ```text
-    bc1qysjvx7h5dcrxvrzj6mpdrccs0qmescrkqrgzsm
-    ```
+    <pre><code>bc1qysjvx7h5dcrxvrzj6mpdrccs0qmescrkqrgzsm</code></pre>
 
     **Monero (XMR)**:
 
-    ```text
-    4397wSjVyk5C7LR2BB3xLUQZeE8M1UBEJhSZ9KRCryFU7HDBZXnSQZHeK4fTUL8FhFXF9cLcTrg9GiY5agqSF7DKKEj8bcP
-    ```
+    <pre><code>4397wSjVyk5C7LR2BB3xLUQZeE8M1UBEJhSZ9KRCryFU7HDBZXnSQZHeK4fTUL8FhFXF9cLcTrg9GiY5agqSF7DKKEj8bcP</code></pre>
 
     </details>
