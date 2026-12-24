@@ -24,37 +24,31 @@ One and the same circuit design should give the same result on every computer. I
 
 My working paper examines the opening question in the case of a light rail vehicle's anti-skid system, which keeps the wheels from locking under braking. The system's existing test and diagnosis module was retrofitted; the paper describes a method for checking, through simulation, measurement and system tests, whether the module is still functionally equivalent to the original design.
 
-The repositories below are work under this account, together with an upstream extension developed as the practical part of my Master's thesis. The account itself holds the repositories of the works listed under Publications, the conventions the other projects are built to, and archives of completed academic and engineering work, most of them student team projects. The archived projects are preserved as records rather than maintained as living tools, documented so that their methods and results remain legible after the work has closed.
-
 ---
 
 ## Publications
 
-- **Ensuring Functional Equivalence in Retrofitted Anti-Skid Systems for European Public Transportation: A Hybrid Two-Layer Verification Methodology.** Working paper in a series, *Kölner Beiträge zur technischen Informatik*, 2/2026. [https://doi.org/10.57684/COS-1494](https://doi.org/10.57684/COS-1494) · URN [urn:nbn:de:hbz:832-cos4-14942](https://nbn-resolving.org/urn:nbn:de:hbz:832-cos4-14942) · CC BY-NC-ND 4.0
-- **Design and Implementation of a Modular Architecture for the Transparent Integration of Containerized Execution Environments for Heterogeneous Open-Source Binaries in OneWare Studio.** Master's thesis, Technische Hochschule Köln, 2026. [https://doi.org/10.57683/EPUB-3597](https://doi.org/10.57683/EPUB-3597) · URN [urn:nbn:de:hbz:832-epub4-35974](https://nbn-resolving.org/urn:nbn:de:hbz:832-epub4-35974) · CC BY 4.0
-- **Password- / Keyless authentication.** Bachelor's thesis, Technische Hochschule Köln, 2021, published 2026. [https://doi.org/10.57683/EPUB-3598](https://doi.org/10.57683/EPUB-3598) · URN [urn:nbn:de:hbz:832-epub4-35985](https://nbn-resolving.org/urn:nbn:de:hbz:832-epub4-35985) · CC BY 4.0
+- **Ensuring Functional Equivalence in Retrofitted Anti-Skid Systems for European Public Transportation: A Hybrid Two-Layer Verification Methodology.** Working paper in a series, *Kölner Beiträge zur technischen Informatik*, 2/2026. [https://doi.org/10.57684/COS-1494](https://doi.org/10.57684/COS-1494) · URN [urn:nbn:de:hbz:832-cos4-14942](https://nbn-resolving.org/urn:nbn:de:hbz:832-cos4-14942) · CC BY-NC-ND 4.0 · repository [anti-skid-verification](https://github.com/mtorun0x7cd/anti-skid-verification)
+- **Design and Implementation of a Modular Architecture for the Transparent Integration of Containerized Execution Environments for Heterogeneous Open-Source Binaries in OneWare Studio.** Master's thesis, Technische Hochschule Köln, 2026. [https://doi.org/10.57683/EPUB-3597](https://doi.org/10.57683/EPUB-3597) · URN [urn:nbn:de:hbz:832-epub4-35974](https://nbn-resolving.org/urn:nbn:de:hbz:832-epub4-35974) · CC BY 4.0 · repository [thesis-fentwums-container-extension](https://github.com/mtorun0x7cd/thesis-fentwums-container-extension)
+- **Password- / Keyless authentication.** Bachelor's thesis, Technische Hochschule Köln, 2021, published 2026. [https://doi.org/10.57683/EPUB-3598](https://doi.org/10.57683/EPUB-3598) · URN [urn:nbn:de:hbz:832-epub4-35985](https://nbn-resolving.org/urn:nbn:de:hbz:832-epub4-35985) · CC BY 4.0 · repository [raven-one-simulink](https://github.com/mtorun0x7cd/raven-one-simulink), with the simulator written for the thesis
 
-All are open access and listed with their DOIs and URNs on my [ORCID record](https://orcid.org/0009-0003-7932-9043).
+All are open access and listed with their DOIs and URNs on my [ORCID record](https://orcid.org/0009-0003-7932-9043). Each repository holds the version of record and its errata.
 
 ---
 
-## Repositories
-
-### Published works
-
-- **[anti-skid-verification](https://github.com/mtorun0x7cd/anti-skid-verification)**: two-layer functional-equivalence verification for safety-critical FPGA rail retrofits; the repository of the paper listed under Publications.
-- **[thesis-fentwums-container-extension](https://github.com/mtorun0x7cd/thesis-fentwums-container-extension)**: the repository of the Master's thesis listed under Publications, with its LaTeX sources, the version of record and the cross-platform evaluation apparatus for the container extension below, benchmarking synthesis, place-and-route and simulation across iCE40 and ECP5 with the upstream sources pinned as submodules.
-- **[raven-one-simulink](https://github.com/mtorun0x7cd/raven-one-simulink)**: educational simulator that makes the calculation steps of the RSA encryption algorithm visible, with an MD5 engine written from scratch; the practical part of the Bachelor's thesis listed under Publications.
+## Further repositories
 
 ### Upstream contribution
 
-- **[FEntwumS.ContainerExtension](https://github.com/FEntwumS/FEntwumS.ContainerExtension)**: OneWare Studio extension that runs FPGA toolchains such as GHDL, Yosys and nextpnr in containers, opt-in per tool, with an optional fallback to the host's own tools when no container engine is reachable; developed as the practical part of the Master's thesis listed under Publications and contributed to the FEntwumS project.
+- **[FEntwumS.ContainerExtension](https://github.com/FEntwumS/FEntwumS.ContainerExtension)**: OneWare Studio extension that runs FPGA toolchains such as GHDL, Yosys and nextpnr in containers, opt-in per tool, with an optional fallback to the host's own tools when no container engine is reachable; the practical part of my master's thesis, contributed to the FEntwumS project.
 
 ### Template
 
-- **[template](https://github.com/mtorun0x7cd/template)**: the project template the repositories here are built to, with the meta-file family, licensing information as REUSE defines it, a tokenised README skeleton, one script that runs every check, and the CI, release and secret-scanning workflows.
+- **[template](https://github.com/mtorun0x7cd/template)**: the template for my repositories: a README and a citation file to fill in, licensing information as REUSE defines it, security and contribution notes, and workflows for checks, releases and secret scanning.
 
 ### Archived student projects
+
+Team projects from my studies, kept as records and no longer developed.
 
 - **[component-lending-system](https://github.com/mtorun0x7cd/component-lending-system)**: PHP/MySQL lending platform for an embedded-systems lab, with tiered role-based access and stock recalculated by schema triggers.
 - **[coupon-management](https://github.com/mtorun0x7cd/coupon-management)**: Django platform run against two storage engines, with a written benchmark procedure for PostgreSQL and MongoDB.
