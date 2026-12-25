@@ -5,7 +5,7 @@ This repository holds my GitHub profile page and does not take contributions; my
 ## Reporting
 
 - **Security or integrity issues:** follow [`SECURITY.md`](SECURITY.md).
-- **Factual corrections** (a broken link, an out-of-date detail): write to <info@mtorun0x7cd.com>, naming the place, the correction and its source. Issues are switched off in this repository.
+- **Factual corrections** (a broken link, an out-of-date detail): write to me, naming the place, the correction and its source; the [Contact](https://mtorun0x7cd.com/contact) page of my website says how to reach me. Issues are switched off in this repository.
 
 ## Commits
 
@@ -29,4 +29,4 @@ git config core.hooksPath .githooks
 
 ## Contact
 
-Mert Torun, M.Sc.: <info@mtorun0x7cd.com> · <https://mtorun0x7cd.com>
+Mert Torun, M.Sc.: <https://mtorun0x7cd.com/contact>
