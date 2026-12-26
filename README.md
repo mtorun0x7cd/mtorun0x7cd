@@ -84,14 +84,7 @@ If the signature is valid, Git reports `Good "git" signature for`, followed by m
 
 ## Contact
 
-**Mert Torun, M.Sc.**: Verification of Safety-Critical Systems · Information Security  
-mtorun0x7cd
-
-- **Website**: [mtorun0x7cd.com](https://mtorun0x7cd.com)
-- **Email**: [info@mtorun0x7cd.com](mailto:info@mtorun0x7cd.com)
-- **ORCID**: [orcid.org/0009-0003-7932-9043](https://orcid.org/0009-0003-7932-9043)
-- **LinkedIn**: [linkedin.com/in/mtorun0x7cd](https://www.linkedin.com/in/mtorun0x7cd)
-- **Instagram**: [instagram.com/iammtorun0x7cd](https://www.instagram.com/iammtorun0x7cd)
+The [Contact](https://mtorun0x7cd.com/contact) page of my website says how to reach me. Online, I go by the handle mtorun0x7cd; [my work](#publications) appears under my own name, Mert Torun.
 
 ---
 
