@@ -61,27 +61,24 @@ Team projects from my studies, kept as records and no longer developed.
 
 ## Verify
 
-I usually sign the documents I issue, and I sign the commits and tags I push to the repositories under this account, so that a recipient can check their integrity and authenticity. Documents and code are signed by independent mechanisms, each verifiable on its own.
+I usually sign the documents I issue, and I sign the commits and tags I push to the repositories under this account. The [Verify](https://mtorun0x7cd.com/verify) page of my website says how to check each of them and gives the same two fingerprints, so that you can compare them independently of this account.
 
-**Documents**: the signature is made with my S/MIME certificate. It is detached CMS (RFC 5652) and travels beside the document as a `.p7s` file, never inside it, so a PDF reader shows no signature and none is expected. The command for checking a document, the two certificate files it needs and what it does not check are on the [Verify](https://mtorun0x7cd.com/verify) page of my website.
+**Documents**: the signature, made with my S/MIME certificate, is in a separate `.p7s` file, so a PDF reader shows none. SHA-256 fingerprint of the certificate:
 
-- **Certificate fingerprint**: confirm the certificate for `info@mtorun0x7cd.com` (issued by D-Trust SBR CA 1-22-1 2022) against its SHA-256 fingerprint before trusting it; the Verify page gives the same one, so that you can compare it independently of this account:
+`11:BC:CF:B3:93:93:06:17:E5:95:87:8A:00:B3:82:43:AC:76:13:00:3E:3A:76:0E:98:B2:AA:05:BF:AD:55:A5`
 
-    <pre><code>11:BC:CF:B3:93:93:06:17:E5:95:87:8A:00:B3:82:43:AC:76:13:00:3E:3A:76:0E:98:B2:AA:05:BF:AD:55:A5</code></pre>
+**Commits and tags**: the signature is made with my SSH key (Ed25519), and GitHub marks it as **Verified**; a change merged on github.com carries GitHub’s own signature instead. SHA-256 fingerprint of the key:
 
-**Code**: the commits and tags I push to the repositories under this account are signed with an SSH key; GitHub renders these as **Verified**. A change merged on github.com itself carries GitHub's own signature instead.
+`SHA256:h0XIy0K+hRkQ921LjtoKu/jSPvvlP0r4BiAMuyEPIrI`
 
-- **Signing-key fingerprint**: the Ed25519 signing key is published at [`/users/mtorun0x7cd/ssh_signing_keys`](https://api.github.com/users/mtorun0x7cd/ssh_signing_keys); confirm it against its SHA-256 fingerprint:
+These two commands, run in a clone of one of my repositories with Git 2.34 or later, check the latest commit with the key from my website:
 
-    <pre><code>SHA256:h0XIy0K+hRkQ921LjtoKu/jSPvvlP0r4BiAMuyEPIrI</code></pre>
+```bash
+curl -O https://mtorun0x7cd.com/allowed_signers
+git -c gpg.ssh.allowedSignersFile=allowed_signers verify-commit HEAD
+```
 
-- **How to check**: in a clone of this repository or of any repository of this account listed above, with `curl`, `jq` and Git, which checks SSH signatures since 2.34. The second command prints the fingerprint above; the third answers `Good "git" signature` and ends with 0 for a commit I pushed, or ends with 1 for a commit the key did not sign, such as a change merged on github.com. `verify-tag` checks a release tag the same way.
-
-    ```bash
-    curl -s https://api.github.com/users/mtorun0x7cd/ssh_signing_keys | jq -r '"* " + .[].key' > allowed_signers
-    ssh-keygen -lf allowed_signers
-    git -c gpg.ssh.allowedSignersFile=allowed_signers verify-commit HEAD
-    ```
+If the signature is valid, Git reports `Good "git" signature for`, followed by my email address and, at the end of the same line, the fingerprint of the key. With `verify-tag` and the name of a tag in place of `verify-commit HEAD`, the second command checks a tag. A change merged on github.com does not pass this check, because I did not sign it.
 
 ---
 
