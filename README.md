@@ -90,21 +90,4 @@ The [Contact](https://mtorun0x7cd.com/contact) page of my website says how to re
 
 ## Support my work
 
-Much of my work and many of my projects are freely accessible. Anyone who finds them useful can support them here; the [Support](https://mtorun0x7cd.com/support) page of my website says what contributions go towards. Any support is voluntary and given without anything in return. I do not ask anyone for it by message.
-
-- **[GitHub Sponsors](https://github.com/sponsors/mtorun0x7cd)**: one-off or monthly, through a GitHub account.
-- **[Buy Me a Coffee](https://buymeacoffee.com/mtorun0x7cd)**: one-off, with or without an account, or monthly with an account.
-- **Cryptocurrencies**: a payment cannot be reversed, so compare the address your wallet shows with the one given here before you pay.
-    <details>
-    <summary>Bitcoin (BTC) and Monero (XMR) addresses</summary>
-    <br>
-
-    **Bitcoin (BTC)**:
-
-    <pre><code>bc1qysjvx7h5dcrxvrzj6mpdrccs0qmescrkqrgzsm</code></pre>
-
-    **Monero (XMR)**:
-
-    <pre><code>4397wSjVyk5C7LR2BB3xLUQZeE8M1UBEJhSZ9KRCryFU7HDBZXnSQZHeK4fTUL8FhFXF9cLcTrg9GiY5agqSF7DKKEj8bcP</code></pre>
-
-    </details>
+Much of my work and many of my projects are freely accessible. Anyone who finds them useful can support them financially; the [Support](https://mtorun0x7cd.com/support) page of my website names every way to support me and says what contributions go towards. All support is voluntary, and you receive nothing in return. I do not ask anyone for it by message.
