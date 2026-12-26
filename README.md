@@ -12,7 +12,7 @@ SPDX-License-Identifier: MIT
 
 # Mert Torun
 
-M.Sc. Computer Science & Engineering (Technische Informatik)
+M.Sc. Computer Science & Engineering
 
 [Website: mtorun0x7cd.com](https://mtorun0x7cd.com) · [ORCID: 0009-0003-7932-9043](https://orcid.org/0009-0003-7932-9043) · [Working paper: 10.57684/COS-1494](https://doi.org/10.57684/COS-1494) · [LinkedIn: mtorun0x7cd](https://www.linkedin.com/in/mtorun0x7cd)
 
