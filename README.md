@@ -16,13 +16,15 @@ M.Sc. Computer Science & Engineering (Technische Informatik)
 
 [Website: mtorun0x7cd.com](https://mtorun0x7cd.com) · [ORCID: 0009-0003-7932-9043](https://orcid.org/0009-0003-7932-9043) · [Working paper: 10.57684/COS-1494](https://doi.org/10.57684/COS-1494) · [LinkedIn: mtorun0x7cd](https://www.linkedin.com/in/mtorun0x7cd)
 
-How can one tell that a system does what it should, and nothing beyond that? With a brake or a lock, one wants to know before it matters. For me, this question connects the verification of safety-critical systems with information security.
+How can one tell that a system does what it should, and nothing beyond that?
 
-My bachelor's thesis of 2021 was already concerned with how secure and how convenient it is to sign in without a password. The following year, Apple, Google and Microsoft jointly announced that they would use passkeys to make this kind of sign-in possible across devices and platforms.
+With a brake or a lock, one wants to know before it matters. For me, this question connects the verification of safety-critical systems with information security: the brake with the lock. It takes only a moment to find out whether the right key fits. That says nothing about whether a wrong one fits too.
 
-One and the same circuit design should give the same result on every computer. In my master's thesis, I show how open-source design tools run in ephemeral containers without root privileges, so that builds are reproducible on Windows, Linux and macOS.
+My bachelor’s thesis of 2021 was about the lock: how secure and how convenient it is to sign in without a password. The following year, Apple, Google and Microsoft jointly announced that they would use passkeys to make this kind of sign-in possible across devices and platforms.
 
-My working paper examines the opening question in the case of a light rail vehicle's anti-skid system, which keeps the wheels from locking under braking. The system's existing test and diagnosis module was retrofitted; the paper describes a method for checking, through simulation, measurement and system tests, whether the module is still functionally equivalent to the original design.
+Tools, too, have to do what they should, and do the same on every computer. My master’s thesis shows how to make open-source tools for designing digital circuits work reproducibly on Windows, Linux and macOS: by running them in containers whose version is fixed.
+
+My working paper is about the brake: the anti-skid system of a light rail vehicle keeps the wheels from locking under braking. Several people at TH Köln developed a retrofitted version of the system’s test and diagnosis module. In it, a programmable logic device (FPGA) emulates the old microcontroller, which is no longer made, and runs the old program. The paper describes how to check, through simulation, measurement and system tests, whether the module still does what it did before, that is, whether it is functionally equivalent to the original.
 
 ---
 
