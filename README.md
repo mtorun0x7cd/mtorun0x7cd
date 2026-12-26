@@ -52,10 +52,10 @@ All are open access and listed with their DOIs and URNs on my [ORCID record](htt
 
 Team projects from my studies, kept as records and no longer developed.
 
-- **[component-lending-system](https://github.com/mtorun0x7cd/component-lending-system)**: PHP/MySQL lending platform for an embedded-systems lab, with tiered role-based access and stock recalculated by schema triggers.
-- **[coupon-management](https://github.com/mtorun0x7cd/coupon-management)**: Django platform run against two storage engines, with a written benchmark procedure for PostgreSQL and MongoDB.
-- **[nao-ball-pickup](https://github.com/mtorun0x7cd/nao-ball-pickup)**: vision-guided ball detection and head tracking, with a fixed-pose pickup motion, for the SoftBank NAO 6 humanoid.
-- **[warehouse-management-system](https://github.com/mtorun0x7cd/warehouse-management-system)**: multi-tier Java Swing warehouse client over JPA/MySQL.
+- **[component-lending-system](https://github.com/mtorun0x7cd/component-lending-system)**: a web application for lending the electronic components of a university laboratory, in PHP with MySQL.
+- **[coupon-management](https://github.com/mtorun0x7cd/coupon-management)**: a web application for sharing coupons, in Django, run with PostgreSQL and with MongoDB to compare the two.
+- **[nao-ball-pickup](https://github.com/mtorun0x7cd/nao-ball-pickup)**: software with which a humanoid robot, the NAO 6, detects a ball, follows it with its head and performs a fixed motion to pick it up.
+- **[warehouse-management-system](https://github.com/mtorun0x7cd/warehouse-management-system)**: a desktop application for browsing a catalogue, placing orders and sending messages, in Java with MySQL.
 
 ---
 
