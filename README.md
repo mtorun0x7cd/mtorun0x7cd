@@ -73,10 +73,8 @@ I usually sign the documents I issue, and I sign the commits and tags I push to 
 
 These two commands, run in a clone of one of my repositories with Git 2.34 or later, check the latest commit with the key from my website:
 
-```bash
-curl -O https://mtorun0x7cd.com/allowed_signers
-git -c gpg.ssh.allowedSignersFile=allowed_signers verify-commit HEAD
-```
+1. `curl -O https://mtorun0x7cd.com/allowed_signers`
+2. `git -c gpg.ssh.allowedSignersFile=allowed_signers verify-commit HEAD`
 
 If the signature is valid, Git reports `Good "git" signature for`, followed by my email address and, at the end of the same line, the fingerprint of the key. With `verify-tag` and the name of a tag in place of `verify-commit HEAD`, the second command checks a tag. A change merged on github.com does not pass this check, because I did not sign it.
 
