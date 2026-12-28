@@ -42,7 +42,7 @@ All are open access and listed with their DOIs and URNs on my [ORCID record](htt
 
 ### Upstream contribution
 
-- **[OneWare Container Extension](https://github.com/FEntwumS/FEntwumS.ContainerExtension)**: the practical part of my master’s thesis, contributed to the FEntwumS project. The extension for the OneWare Studio development environment runs design tools in containers, for example with Docker, and so in the same environment on every computer.
+- **[OneWare Container Extension](https://github.com/FEntwumS/FEntwumS.ContainerExtension)**: the practical part of my master’s thesis, contributed to the FEntwumS project. Using Docker, for example, the extension for the OneWare Studio development environment runs design tools in containers whose version is fixed, and so in the same environment on every computer.
 
 ### Template
 
