@@ -239,7 +239,9 @@ check_reuse() {
 # repository around this folder when the folder is none itself, and reads only
 # what a shallow clone holds, so all three are refused before it runs. It
 # reports a find with the exit code given here, 9, so that any other failure is
-# told apart as a tool error.
+# told apart as a tool error. Left to itself, gitleaks reads no merge commit; the
+# options read each against its first parent, so that what only the merge brings
+# is scanned as well.
 check_secrets() {
     if ! command -v "$GITLEAKS" >/dev/null 2>&1; then
         echo "secrets: $GITLEAKS is not installed; nothing was scanned" >&2
@@ -258,7 +260,8 @@ check_secrets() {
         echo "secrets: the clone is shallow and lacks a part of the history; nothing was scanned" >&2
         return 2
     fi
-    "$GITLEAKS" git --no-banner --redact --exit-code 9 . || rc=$?
+    "$GITLEAKS" git --no-banner --redact --exit-code 9 \
+        --log-opts='--full-history --all --diff-merges=first-parent' . || rc=$?
     case $rc in
         0) return 0 ;;
         9) echo "secrets: gitleaks found a potential secret in the history" >&2; return 1 ;;
