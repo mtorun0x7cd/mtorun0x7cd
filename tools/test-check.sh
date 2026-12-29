@@ -163,11 +163,13 @@ done
 # a case that expects 2 holds only if check.sh refuses before it runs gitleaks.
 # The stand-in reads the history as gitleaks does, with the options it is given,
 # takes a file named planted.txt that a commit adds for a secret and ends with
-# the exit code check.sh asks for.
+# the exit code check.sh asks for. Where a variable gives it rules of the
+# computer, it finds nothing.
 # A shallow clone is one whose .git/shallow names the commits it was cut at.
 check=secrets
 # shellcheck disable=SC2016 # the stand-in expands these when it runs
 if ! { printf '%s\n' '#!/bin/sh' 'while [ "$1" != --exit-code ]; do shift; done' 'code=$2 options=' \
+        '[ -z "$GITLEAKS_CONFIG$GITLEAKS_CONFIG_TOML" ] || exit 0' \
         'case $3 in --log-opts=*) options=${3#*=} ;; esac' \
         'git log --format= --name-only ${options:---full-history --all} | grep -qx planted.txt && exit "$code"' 'exit 0' >"$run/gitleaks" &&
     chmod +x "$run/gitleaks"; }; then
@@ -188,6 +190,17 @@ plant planted.txt 'planted'
 make_repository
 make_commit
 expect
+
+for variable in GITLEAKS_CONFIG GITLEAKS_CONFIG_TOML; do
+    name="a secret in the history, with $variable set" want=1
+    new_copy
+    plant planted.txt 'planted'
+    make_repository
+    make_commit
+    export "$variable=rules of the computer"
+    expect
+    unset "$variable"
+done
 
 name="a secret that only a merge commit brings" want=1
 new_copy
