@@ -24,7 +24,7 @@ My bachelor’s thesis of 2021 was about the lock: how secure and how convenient
 
 Tools, too, have to do what they should, and do the same on every computer. My master’s thesis shows how to make open-source tools for designing digital circuits work reproducibly on Windows, Linux and macOS: by running them in containers whose version is fixed.
 
-My working paper is about the brake: the anti-skid system (wheel slide protection) of a light rail vehicle keeps the wheels from locking under braking. Several people at the university TH Köln, myself included, developed a retrofitted version of the system’s test and diagnosis module. In it, a programmable logic device (FPGA) emulates the old microcontroller, which is no longer made, and runs the old program. The paper describes how to check, through simulation, measurement and system tests, whether the module still does what it did before, that is, whether it is functionally equivalent to the original.
+My working paper is about the brake: the anti-skid system (wheel slide protection) of a light rail vehicle keeps the wheels from locking under braking. Several people at the university TH Köln, myself included, developed and built a retrofitted version of the system’s test and diagnosis module. In it, a programmable logic device (FPGA) emulates the old microcontroller, which is no longer made, and runs the old program. The paper describes how to check, through simulation, measurement and system tests, whether the module still does what it did before, that is, whether it is functionally equivalent to the original.
 
 ---
 
