@@ -27,4 +27,4 @@ I will confirm receipt as soon as I have read your report; how long a fix takes 
 
 I sign the commits and tags I push to the repositories under this account with my SSH key, and GitHub marks them as Verified; a change merged on github.com carries GitHub's own signature instead. I usually sign the documents I issue with my S/MIME certificate. Compiled binaries, installers and release archives are not signed. Of my commits in repositories under other accounts, some carry my signature and others do not; a missing one there says nothing about a commit's origin.
 
-The fingerprints to compare the certificate and the key with stand in the [profile README](README.md#verify) and on the [Verify](https://mtorun0x7cd.com/verify) page of my website. The commands for checking a document, a commit or a tag stand on that page.
+The fingerprints to compare the certificate and the key with stand in the [profile README](README.md#verify) and on the [Verify](https://mtorun0x7cd.com/verify) page of my website. The commands for checking a document, a commit or a tag are on that page.
