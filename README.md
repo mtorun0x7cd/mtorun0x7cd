@@ -24,7 +24,7 @@ My bachelor’s thesis of 2021 was about the lock: how secure and how convenient
 
 Tools, too, have to do what they should, and do the same on every computer. My master’s thesis shows how to make open-source tools for designing digital circuits work reproducibly on Windows, Linux and macOS: by running them in containers whose version is fixed.
 
-My working paper is about the brake: the anti-skid system of a light rail vehicle keeps the wheels from locking under braking. Several people at TH Köln developed a retrofitted version of the system’s test and diagnosis module. In it, a programmable logic device (FPGA) emulates the old microcontroller, which is no longer made, and runs the old program. The paper describes how to check, through simulation, measurement and system tests, whether the module still does what it did before, that is, whether it is functionally equivalent to the original.
+My working paper is about the brake: the anti-skid system (wheel slide protection) of a light rail vehicle keeps the wheels from locking under braking. Several people at the university TH Köln, myself included, developed and built a retrofitted version of the system’s test and diagnosis module. In it, a programmable logic device (FPGA) emulates the old microcontroller, which is no longer made, and runs the old program. The paper describes how to check, through simulation, measurement and system tests, whether the module still does what it did before, that is, whether it is functionally equivalent to the original.
 
 ---
 
@@ -42,7 +42,7 @@ All are open access and listed with their DOIs and URNs on my [ORCID record](htt
 
 ### Upstream contribution
 
-- **[OneWare Container Extension](https://github.com/FEntwumS/FEntwumS.ContainerExtension)**: the practical part of my master’s thesis, contributed to the FEntwumS project. The extension for the OneWare Studio development environment runs design tools in containers, for example with Docker, and so in the same environment on every computer.
+- **[OneWare Container Extension](https://github.com/FEntwumS/FEntwumS.ContainerExtension)**: the practical part of my master’s thesis, contributed to the FEntwumS project. Using Docker, for example, the extension for the OneWare Studio development environment runs design tools in containers whose version is fixed, and so in the same environment on every computer.
 
 ### Template
 
@@ -70,13 +70,6 @@ I usually sign the documents I issue, and I sign the commits and tags I push to 
 **Commits and tags**: the signature is made with my SSH key (Ed25519), and GitHub marks it as **Verified**; a change merged on github.com carries GitHub’s own signature instead. SHA-256 fingerprint of the key:
 
 `SHA256:h0XIy0K+hRkQ921LjtoKu/jSPvvlP0r4BiAMuyEPIrI`
-
-These two commands, run in a clone of one of my repositories with Git 2.34 or later, check the latest commit with the key from my website:
-
-1. `curl -O https://mtorun0x7cd.com/allowed_signers`
-2. `git -c gpg.ssh.allowedSignersFile=allowed_signers verify-commit HEAD`
-
-If the signature is valid, Git reports `Good "git" signature for`, followed by my email address and, at the end of the same line, the fingerprint of the key. With `verify-tag` and the name of a tag in place of `verify-commit HEAD`, the second command checks a tag. A change merged on github.com does not pass this check, because I did not sign it.
 
 ---
 

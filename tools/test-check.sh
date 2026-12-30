@@ -111,11 +111,11 @@ make_repository() {
 }
 
 # Commit the index of the copy. commit-tree runs no hook and signs nothing, so
-# the settings of the machine do not reach the case.
-make_commit() {
+# the settings of the machine do not reach the case. Two parents make a merge.
+make_commit() { # [-p <parent>]...
     local tree commit
     if ! { tree=$(git -C "$copy" write-tree) &&
-        commit=$(git -C "$copy" -c user.name=test -c user.email=test@example.org commit-tree -m test "$tree") &&
+        commit=$(git -C "$copy" -c user.name=test -c user.email=test@example.org commit-tree -m test "$@" "$tree") &&
         git -C "$copy" update-ref HEAD "$commit"; } 2>>"$copy.git.out"; then
         echo "test-check: the copy of case '$name' could not be committed; nothing was tested" >&2
         exit 2
@@ -161,13 +161,17 @@ done
 # The secrets cases differ in the repository around the files. gitleaks exits 0
 # when it has read no commit, so a stand-in that does the same takes its place:
 # a case that expects 2 holds only if check.sh refuses before it runs gitleaks.
-# The stand-in takes a committed file named planted.txt for a secret and ends
-# with the exit code check.sh asks for, as gitleaks does.
+# The stand-in reads the history as gitleaks does, with the options it is given,
+# takes a file named planted.txt that a commit adds for a secret and ends with
+# the exit code check.sh asks for. Where a variable gives it rules of the
+# computer, it finds nothing.
 # A shallow clone is one whose .git/shallow names the commits it was cut at.
 check=secrets
 # shellcheck disable=SC2016 # the stand-in expands these when it runs
-if ! { printf '%s\n' '#!/bin/sh' 'git ls-tree -r --name-only HEAD | grep -qx planted.txt || exit 0' \
-        'while [ "$#" -gt 1 ]; do' '[ "$1" = --exit-code ] && exit "$2"' 'shift' 'done' 'exit 1' >"$run/gitleaks" &&
+if ! { printf '%s\n' '#!/bin/sh' 'while [ "$1" != --exit-code ]; do shift; done' 'code=$2 options=' \
+        '[ -z "$GITLEAKS_CONFIG$GITLEAKS_CONFIG_TOML" ] || exit 0' \
+        'case $3 in --log-opts=*) options=${3#*=} ;; esac' \
+        'git log --format= --name-only ${options:---full-history --all} | grep -qx planted.txt && exit "$code"' 'exit 0' >"$run/gitleaks" &&
     chmod +x "$run/gitleaks"; }; then
     echo "test-check: the stand-in for gitleaks could not be written; nothing was tested" >&2
     exit 2
@@ -185,6 +189,27 @@ new_copy
 plant planted.txt 'planted'
 make_repository
 make_commit
+expect
+
+for variable in GITLEAKS_CONFIG GITLEAKS_CONFIG_TOML; do
+    name="a secret in the history, with $variable set" want=1
+    new_copy
+    plant planted.txt 'planted'
+    make_repository
+    make_commit
+    export "$variable=rules of the computer"
+    expect
+    unset "$variable"
+done
+
+name="a secret that only a merge commit brings" want=1
+new_copy
+make_repository
+make_commit
+make_commit -p HEAD
+plant planted.txt 'planted'
+make_repository
+make_commit -p HEAD -p HEAD^
 expect
 
 # The copies lie inside this repository, so git is kept from looking above them.

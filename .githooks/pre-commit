@@ -22,7 +22,9 @@ if ! command -v gitleaks >/dev/null 2>&1; then
     exit 2
 fi
 
-gitleaks git --staged --redact --no-banner --exit-code 9
+# The two variables would put other rules in place of those of the repository.
+env -u GITLEAKS_CONFIG -u GITLEAKS_CONFIG_TOML \
+    gitleaks git --staged --redact --no-banner --exit-code 9
 rc=$?
 case $rc in
     0) exit 0 ;;
